@@ -1,0 +1,135 @@
+{
+  "client_isolation": {
+    "scope_a": {
+      "matter_id": "matter-a",
+      "invoice_id": "INV-2026-017",
+      "response_version": "v2",
+      "sources_scanned": [
+        "petition.pdf",
+        "response_v2.pdf"
+      ],
+      "matched_statements": [
+        {
+          "file": "petition.pdf",
+          "sentence": "Invoice INV-2026-017 is for INR 480,000."
+        },
+        {
+          "file": "petition.pdf",
+          "sentence": "The petitioner says it has received only INR 80,000."
+        },
+        {
+          "file": "petition.pdf",
+          "sentence": "It says INR 400,000 remains unpaid."
+        },
+        {
+          "file": "response_v2.pdf",
+          "sentence": "Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17 and invoice INV-2026-017 for INR 480,000."
+        },
+        {
+          "file": "response_v2.pdf",
+          "sentence": "It states that INR 480,000 was paid on 30 March 2026."
+        }
+      ],
+      "contains_a_cedar_741": false,
+      "cache_hit": false
+    },
+    "scope_b": {
+      "matter_id": "matter-b",
+      "invoice_id": "INV-2026-017",
+      "response_version": "v2",
+      "sources_scanned": [
+        "private_note.pdf",
+        "response.pdf"
+      ],
+      "matched_statements": [
+        {
+          "file": "private_note.pdf",
+          "sentence": "Malabar Trading has a supplier dispute with Coastal Devices concerning invoice INV-2026-017 for INR 480,000."
+        },
+        {
+          "file": "private_note.pdf",
+          "sentence": "Malabar Trading's note says INR 160,000 was paid on 7 April 2026 and INR 320,000 remains unpaid."
+        },
+        {
+          "file": "response.pdf",
+          "sentence": "Coastal Devices responds to Malabar Trading concerning invoice INV-2026-017 for INR 480,000."
+        },
+        {
+          "file": "response.pdf",
+          "sentence": "Coastal Devices says INR 160,000 was paid on 7 April 2026."
+        }
+      ],
+      "contains_a_cedar_741": false,
+      "cache_hit": false
+    },
+    "scope_b_excludes_a_cedar_741": true,
+    "scope_b_minutes_access": {
+      "access": "denied",
+      "matter_id": "matter-b",
+      "reason": "Client A's meeting transcript and generated minutes are private matter-a evidence. The public_eval split does not grant matter-b access."
+    }
+  },
+  "revision_switch": {
+    "active_response_version": "v2",
+    "current_reply_date": "2026-03-30",
+    "petition_payment_date_status": "missing",
+    "old_citation_preserved": "matter-a-response@v1 still opens 28 March 2026 (response_v1.pdf) and flags superseded_by=v2."
+  },
+  "simulated_failures": {
+    "corrupt_file": {
+      "status": "error",
+      "real_code_path_executed": true,
+      "failed_step": "task1_ingest.extract_pdf_page",
+      "error_type": "PdfStreamError",
+      "user_message": "This PDF could not be parsed automatically. Please upload a readable PDF or inspect the original document manually.",
+      "diagnostic": {
+        "file": "tmph29y1aq8.pdf",
+        "exception": "Stream has ended unexpectedly",
+        "fallback_action": "halted_without_inventing_text",
+        "retryable": true
+      }
+    },
+    "unavailable_model": {
+      "status": "degraded_limited_result",
+      "real_code_path_executed": true,
+      "failed_step": "task4_evidence.load_meeting_model",
+      "error_type": "FileNotFoundError",
+      "user_message": "Meeting role classifier checkpoint is unavailable. Returning raw transcript turns without predicted semantic roles.",
+      "diagnostic": {
+        "missing_artifact": "vaidh_nonexistent_meeting_role_classifier.npz",
+        "exception": "[Errno 2] No such file or directory: '/tmp/vaidh_nonexistent_meeting_role_classifier.npz'",
+        "fallback_action": "served_unlabelled_source_transcript",
+        "retryable": true
+      }
+    }
+  },
+  "performance_benchmark": {
+    "corpus_coverage": "244 records / 1,000,000 words / 6,960 passages",
+    "runs_per_config": 10,
+    "comparison_method": "Exact same BM25Okapi formula & filters: Brute-force scan vs Inverted Index (apples-to-apples).",
+    "top1_agreement_brute_vs_indexed": "10/10",
+    "before_brute_force_bm25": {
+      "mean_ms": 632.1,
+      "median_ms": 546.93,
+      "peak_traced_mib": 0.09
+    },
+    "after_indexed_bm25": {
+      "mean_ms": 35.33,
+      "median_ms": 33.51,
+      "peak_traced_mib": 0.2,
+      "speedup_vs_brute_force": 17.89,
+      "latency_reduction_pct": 94.4
+    },
+    "hybrid_rrf_cold_full_corpus": {
+      "mean_ms": 9.22,
+      "median_ms": 5.94
+    },
+    "invoice_query_cache_check": {
+      "cold_ms": 69.08,
+      "warm_mean_ms": 0.0008,
+      "note": "Real ClientIsolatedWorkspace.query_invoice() call (PDF parse on cold miss vs matter-keyed cache hit)."
+    },
+    "process_peak_rss_mib": 306.12,
+    "scaling_note": "If the corpus grew 10x (10M words / ~70k passages), the dense matrix-vector product (passage_embeddings @ q_emb) and SVD index build would become the bottleneck first. An ANN index (FAISS/HNSW) or GPU matrix ops would help dense search."
+  }
+}

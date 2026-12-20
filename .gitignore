@@ -1,0 +1,5 @@
+﻿.venv/
+__pycache__/
+*.pyc
+Applied_AI_Student_Pack/
+.DS_Store

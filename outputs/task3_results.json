@@ -1,0 +1,1884 @@
+{
+  "dataset_audit": {
+    "total_pairs": 72,
+    "train_pairs_used_for_fit": 56,
+    "val_pairs_held_out": 16,
+    "positive_pairs": 18,
+    "body_positive_pairs": 18,
+    "caption_fallback_positives": 0,
+    "negative_pairs": 54,
+    "distinct_questions": 18,
+    "train_questions": 14,
+    "val_questions": 4,
+    "train_case_families": [
+      "family-4f8ab34353377c78",
+      "family-5051b78ed81fd246",
+      "family-7924c3e82fdc2b42",
+      "family-8d7e404719b57e7b",
+      "family-a330c08ff684ecce",
+      "family-cbd21ae74d7a7188"
+    ],
+    "val_case_families": [
+      "family-8222d07868ebbbaa",
+      "family-e7d1d0aa129a7da1"
+    ],
+    "family_overlap_count": 0,
+    "leaked_doc_count": 0,
+    "leaked_ref_substring_count": 0,
+    "leakage_check_passed": true,
+    "verification_note": "Automated source-offset, split-leakage, and passage-type checks complete (18/18 positives are body passages; 0 caption/headnote fallbacks). The applicant must still complete and document a human read-through of all question-passage labels before submission; automated checks are not represented as human verification."
+  },
+  "ablation_design": {
+    "single_change": "Training loss objective only: Pointwise BCE (Config A) vs Pairwise RankNet (Config B). Final frozen models trained STRICTLY on the 56 train pairs (16 validation pairs never enter weights).",
+    "reference_paper": "Burges et al. (2005), 'Learning to Rank using Gradient Descent' (ICML 2005).",
+    "feature_names": [
+      "bm25_scaled",
+      "dense_cosine",
+      "unigram_recall",
+      "unigram_precision",
+      "bigram_overlap",
+      "section_match",
+      "negation_match",
+      "length_ratio"
+    ],
+    "l2_regularization": 0.5,
+    "selection_metric": "Validation MRR@5 across held-out complete case families",
+    "validation_mrr5": {
+      "pointwise_bce": 1.0,
+      "pairwise_ranknet": 1.0
+    },
+    "selected_preferred_model": "pairwise_ranknet"
+  },
+  "training_logs": {
+    "pointwise_bce": {
+      "final_loss": 0.48789,
+      "nit": 9,
+      "success": true,
+      "training_examples": 56,
+      "validation_examples_used_for_fit": 0,
+      "l2_regularization": 0.5,
+      "feature_count": 8
+    },
+    "pairwise_ranknet": {
+      "final_loss": 0.43748,
+      "nit": 9,
+      "num_pairs": 42,
+      "success": true,
+      "training_examples": 56,
+      "validation_examples_used_for_fit": 0,
+      "l2_regularization": 0.5,
+      "feature_count": 8
+    }
+  },
+  "weights": {
+    "pointwise_bce": {
+      "bm25_scaled": 0.0512,
+      "dense_cosine": 0.2654,
+      "unigram_recall": 0.1383,
+      "unigram_precision": 0.1182,
+      "bigram_overlap": 0.1248,
+      "section_match": 0.1567,
+      "negation_match": -0.0094,
+      "length_ratio": -0.0558
+    },
+    "pairwise_ranknet": {
+      "bm25_scaled": 0.0605,
+      "dense_cosine": 0.4458,
+      "unigram_recall": 0.1908,
+      "unigram_precision": 0.1947,
+      "bigram_overlap": 0.1922,
+      "section_match": 0.0963,
+      "negation_match": 0.0,
+      "length_ratio": -0.0398
+    }
+  },
+  "public_eval_summary": {
+    "hybrid": {
+      "doc_recall_at_5": 1.0,
+      "doc_mrr_at_5": 0.925,
+      "passage_recall_at_5": 0.6,
+      "passage_mrr_at_5": 0.6
+    },
+    "pointwise_bce": {
+      "doc_recall_at_5": 1.0,
+      "doc_mrr_at_5": 0.85,
+      "passage_recall_at_5": 0.5,
+      "passage_mrr_at_5": 0.5
+    },
+    "pairwise_ranknet": {
+      "doc_recall_at_5": 1.0,
+      "doc_mrr_at_5": 0.85,
+      "passage_recall_at_5": 0.5,
+      "passage_mrr_at_5": 0.5
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "Q01",
+      "question": "What limit does Section 74 place on compensation for a contractual penalty?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "sc-796c056cd27c4167"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-796c056cd27c4167",
+              "passage_id": "sc-796c056cd27c4167::p0028",
+              "score": 0.016175,
+              "snippet": "penalty. We are in the present case not concerned to decide whether a covenant of forfeiture of deposit for due performance of a contract falls within the first"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-26aa2adfaf277f30",
+              "passage_id": "sc-26aa2adfaf277f30::p0009",
+              "score": 0.015948,
+              "snippet": "to be paid in case of breach, and (ii) where the contract contains any other stipulation by way of penalty.... The measure of damages in the case of breach of a"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0071",
+              "score": 0.015623,
+              "snippet": "a stipulation by way of penalty is by S. 74 reasonable compensation not exceeding the penalty stipulated for. In assessing damages the Court has, subject to the"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-7e4e483983b04ca5",
+              "passage_id": "sc-7e4e483983b04ca5::p0013",
+              "score": 0.015385,
+              "snippet": "that s. 74 of the Contract Act has no application to cases of deposit for due performance of a contract which is stipulated to be forfeited for breach: Natesa A"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0095",
+              "score": 0.014964,
+              "snippet": "down in] Fateh Chand's case (supra) wherein it is specifically held that jurisdiction of the Court to award compensation in case of breach of contract is unqual"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-796c056cd27c4167",
+            "sc-26aa2adfaf277f30",
+            "sc-2438a5933b0f5db1",
+            "sc-7e4e483983b04ca5",
+            "sc-2438a5933b0f5db1"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-26aa2adfaf277f30",
+              "passage_id": "sc-26aa2adfaf277f30::p0009",
+              "score": 0.00394,
+              "snippet": "to be paid in case of breach, and (ii) where the contract contains any other stipulation by way of penalty.... The measure of damages in the case of breach of a"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0095",
+              "score": -0.03559,
+              "snippet": "down in] Fateh Chand's case (supra) wherein it is specifically held that jurisdiction of the Court to award compensation in case of breach of contract is unqual"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0070",
+              "score": -0.05259,
+              "snippet": "made a claim to forfeit a sum of Rs.25000/- received by him from the defendant. The sum of Rs.25000/- consisted of two items - Rs.1000/- received as earnest mon"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-7e4e483983b04ca5",
+              "passage_id": "sc-7e4e483983b04ca5::p0013",
+              "score": -0.0918,
+              "snippet": "that s. 74 of the Contract Act has no application to cases of deposit for due performance of a contract which is stipulated to be forfeited for breach: Natesa A"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0103",
+              "score": -0.13625,
+              "snippet": "the contract are required to be taken into consideration before arriving at the conclusion whether the party claiming damages is entitled to the same;  (2) If t"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-26aa2adfaf277f30",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-7e4e483983b04ca5",
+            "sc-2438a5933b0f5db1"
+          ],
+          "first_ref_doc_rank": 7,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.25
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-26aa2adfaf277f30",
+              "passage_id": "sc-26aa2adfaf277f30::p0009",
+              "score": 1.42967,
+              "snippet": "to be paid in case of breach, and (ii) where the contract contains any other stipulation by way of penalty.... The measure of damages in the case of breach of a"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0095",
+              "score": 1.35615,
+              "snippet": "down in] Fateh Chand's case (supra) wherein it is specifically held that jurisdiction of the Court to award compensation in case of breach of contract is unqual"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0070",
+              "score": 1.35338,
+              "snippet": "made a claim to forfeit a sum of Rs.25000/- received by him from the defendant. The sum of Rs.25000/- consisted of two items - Rs.1000/- received as earnest mon"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-7e4e483983b04ca5",
+              "passage_id": "sc-7e4e483983b04ca5::p0013",
+              "score": 1.29009,
+              "snippet": "that s. 74 of the Contract Act has no application to cases of deposit for due performance of a contract which is stipulated to be forfeited for breach: Natesa A"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0096",
+              "score": 1.18151,
+              "snippet": "not actual loss is proved to have been caused, thereby to receive from the party who has broken the contract reasonable compensation not exceeding the amount so"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-26aa2adfaf277f30",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-7e4e483983b04ca5",
+            "sc-2438a5933b0f5db1"
+          ],
+          "first_ref_doc_rank": 7,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.25
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q02",
+      "question": "When loss from a broken supply contract can be calculated, what evidence must the party claiming compensation provide?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "sc-7e4e483983b04ca5"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0096",
+              "score": 0.016393,
+              "snippet": "not actual loss is proved to have been caused, thereby to receive from the party who has broken the contract reasonable compensation not exceeding the amount so"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-26aa2adfaf277f30",
+              "passage_id": "sc-26aa2adfaf277f30::p0013",
+              "score": 0.016022,
+              "snippet": "Section 74 of the Contract Act), \"the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, t"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0067",
+              "score": 0.015769,
+              "snippet": "suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which natu"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-796c056cd27c4167",
+              "passage_id": "sc-796c056cd27c4167::p0029",
+              "score": 0.015562,
+              "snippet": "party who has broken the contract, whether or not actual damage or loss is proved to have been caused by the breach. Thereby it merely dispenses with proof of \""
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0095",
+              "score": 0.015426,
+              "snippet": "down in] Fateh Chand's case (supra) wherein it is specifically held that jurisdiction of the Court to award compensation in case of breach of contract is unqual"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-2438a5933b0f5db1",
+            "sc-26aa2adfaf277f30",
+            "sc-2438a5933b0f5db1",
+            "sc-796c056cd27c4167",
+            "sc-2438a5933b0f5db1"
+          ],
+          "first_ref_doc_rank": 11,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.25
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0096",
+              "score": -0.15159,
+              "snippet": "not actual loss is proved to have been caused, thereby to receive from the party who has broken the contract reasonable compensation not exceeding the amount so"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-26aa2adfaf277f30",
+              "passage_id": "sc-26aa2adfaf277f30::p0013",
+              "score": -0.29474,
+              "snippet": "Section 74 of the Contract Act), \"the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, t"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-26aa2adfaf277f30",
+              "passage_id": "sc-26aa2adfaf277f30::p0014",
+              "score": -0.30853,
+              "snippet": "be impossible for the Court to assess compensation arising from breach, while in other cases compensation can be calculated in accordance with established rules"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0068",
+              "score": -0.3381,
+              "snippet": "been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0067",
+              "score": -0.36488,
+              "snippet": "suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which natu"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-2438a5933b0f5db1",
+            "sc-26aa2adfaf277f30",
+            "sc-26aa2adfaf277f30",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1"
+          ],
+          "first_ref_doc_rank": 13,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.25
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0096",
+              "score": 1.63653,
+              "snippet": "not actual loss is proved to have been caused, thereby to receive from the party who has broken the contract reasonable compensation not exceeding the amount so"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-26aa2adfaf277f30",
+              "passage_id": "sc-26aa2adfaf277f30::p0013",
+              "score": 1.40348,
+              "snippet": "Section 74 of the Contract Act), \"the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, t"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-26aa2adfaf277f30",
+              "passage_id": "sc-26aa2adfaf277f30::p0014",
+              "score": 1.33358,
+              "snippet": "be impossible for the Court to assess compensation arising from breach, while in other cases compensation can be calculated in accordance with established rules"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0068",
+              "score": 1.30309,
+              "snippet": "been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0067",
+              "score": 1.27232,
+              "snippet": "suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which natu"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-2438a5933b0f5db1",
+            "sc-26aa2adfaf277f30",
+            "sc-26aa2adfaf277f30",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1"
+          ],
+          "first_ref_doc_rank": 13,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 0.25
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q03",
+      "question": "Can agreed damages be recovered where it is difficult to prove exact loss and the amount is a genuine pre-estimate?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "sc-2438a5933b0f5db1"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0101",
+              "score": 0.016393,
+              "snippet": "consideration the aforesaid statement volunteered by the witness that shortage of casing pipes was only one of the several reasons and not the only reason which"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0102",
+              "score": 0.015981,
+              "snippet": "was an agreed genuine pre-estimate of damages duly agreed by the parties. It was also mentioned that the liquidated damages are not by way of penalty. It was al"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0064",
+              "score": 0.015729,
+              "snippet": "parties have expressly agreed that recovery from the contractor for breach of the contract is pre-estimated genuine liquidated damages and is not by way of pena"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0065",
+              "score": 0.015355,
+              "snippet": "could be at the most up to 10% of the contract price of whole unit of stores. Not only this, it was also agreed that:- (a) liquidated damages for delay in suppl"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0106",
+              "score": 0.014964,
+              "snippet": "goods appellant was entitled to recover damages at the rate as specified in the agreement. It was also agreed that the said liquidated damages were to be recove"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0101",
+              "score": 0.18782,
+              "snippet": "consideration the aforesaid statement volunteered by the witness that shortage of casing pipes was only one of the several reasons and not the only reason which"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0102",
+              "score": -0.41056,
+              "snippet": "was an agreed genuine pre-estimate of damages duly agreed by the parties. It was also mentioned that the liquidated damages are not by way of penalty. It was al"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0106",
+              "score": -0.4623,
+              "snippet": "goods appellant was entitled to recover damages at the rate as specified in the agreement. It was also agreed that the said liquidated damages were to be recove"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0064",
+              "score": -0.54673,
+              "snippet": "parties have expressly agreed that recovery from the contractor for breach of the contract is pre-estimated genuine liquidated damages and is not by way of pena"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0065",
+              "score": -0.69747,
+              "snippet": "could be at the most up to 10% of the contract price of whole unit of stores. Not only this, it was also agreed that:- (a) liquidated damages for delay in suppl"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0101",
+              "score": 2.09409,
+              "snippet": "consideration the aforesaid statement volunteered by the witness that shortage of casing pipes was only one of the several reasons and not the only reason which"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0102",
+              "score": 1.18611,
+              "snippet": "was an agreed genuine pre-estimate of damages duly agreed by the parties. It was also mentioned that the liquidated damages are not by way of penalty. It was al"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0106",
+              "score": 1.09336,
+              "snippet": "goods appellant was entitled to recover damages at the rate as specified in the agreement. It was also agreed that the said liquidated damages were to be recove"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0064",
+              "score": 0.9983,
+              "snippet": "parties have expressly agreed that recovery from the contractor for breach of the contract is pre-estimated genuine liquidated damages and is not by way of pena"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-2438a5933b0f5db1",
+              "passage_id": "sc-2438a5933b0f5db1::p0065",
+              "score": 0.75189,
+              "snippet": "could be at the most up to 10% of the contract price of whole unit of stores. Not only this, it was also agreed that:- (a) liquidated damages for delay in suppl"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1",
+            "sc-2438a5933b0f5db1"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q04",
+      "question": "Does giving a no-dues certificate or accepting a final bill always prevent a contractor from raising a genuine further claim?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "sc-efbf193a24e75f12"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-efbf193a24e75f12",
+              "passage_id": "sc-efbf193a24e75f12::p0017",
+              "score": 0.016282,
+              "snippet": "principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the grou"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0052",
+              "score": 0.016092,
+              "snippet": "amount in full and final settlement and he has no further claim. This Court following L. K. Ahuja held that whether the contract has been fully worked out and w"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0056",
+              "score": 0.016022,
+              "snippet": "considered a clause in the contract which required the contractor to give a no claim certificate in the form required by Railways after the final measurement is"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-efbf193a24e75f12",
+              "passage_id": "sc-efbf193a24e75f12::p0007",
+              "score": 0.014833,
+              "snippet": "payment be considered as an admission of the due performance of the contract or any part thereof in any respect of the occurring of any claim nor shall it concl"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-efbf193a24e75f12",
+              "passage_id": "sc-efbf193a24e75f12::p0015",
+              "score": 0.014738,
+              "snippet": "payment of bills are generally delayed. Although, Clause 43(2) has been included in the General Conditions of Contract, the same is meant to be a safeguard as a"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-efbf193a24e75f12",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-efbf193a24e75f12",
+            "sc-efbf193a24e75f12"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-efbf193a24e75f12",
+              "passage_id": "sc-efbf193a24e75f12::p0017",
+              "score": -0.27348,
+              "snippet": "principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the grou"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0052",
+              "score": -0.44242,
+              "snippet": "amount in full and final settlement and he has no further claim. This Court following L. K. Ahuja held that whether the contract has been fully worked out and w"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0056",
+              "score": -0.58631,
+              "snippet": "considered a clause in the contract which required the contractor to give a no claim certificate in the form required by Railways after the final measurement is"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0051",
+              "score": -0.66926,
+              "snippet": "there was no acknowledgment of full and final settlement not any discharge voucher.  23.3) In Union of India vs. L.K. Ahuja & Co. - 1988 (3) SCC 76, this Court "
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-efbf193a24e75f12",
+              "passage_id": "sc-efbf193a24e75f12::p0015",
+              "score": -0.71205,
+              "snippet": "payment of bills are generally delayed. Although, Clause 43(2) has been included in the General Conditions of Contract, the same is meant to be a safeguard as a"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-efbf193a24e75f12",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-efbf193a24e75f12"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-efbf193a24e75f12",
+              "passage_id": "sc-efbf193a24e75f12::p0017",
+              "score": 1.48157,
+              "snippet": "principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the grou"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0052",
+              "score": 1.21573,
+              "snippet": "amount in full and final settlement and he has no further claim. This Court following L. K. Ahuja held that whether the contract has been fully worked out and w"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0056",
+              "score": 0.96946,
+              "snippet": "considered a clause in the contract which required the contractor to give a no claim certificate in the form required by Railways after the final measurement is"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0051",
+              "score": 0.82544,
+              "snippet": "there was no acknowledgment of full and final settlement not any discharge voucher.  23.3) In Union of India vs. L.K. Ahuja & Co. - 1988 (3) SCC 76, this Court "
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-efbf193a24e75f12",
+              "passage_id": "sc-efbf193a24e75f12::p0015",
+              "score": 0.76898,
+              "snippet": "payment of bills are generally delayed. Although, Clause 43(2) has been included in the General Conditions of Contract, the same is meant to be a safeguard as a"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-efbf193a24e75f12",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-efbf193a24e75f12"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q05",
+      "question": "When does a dispute arise for arbitration after a payment claim, and is mere failure to pay enough?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "sc-4c4284c9c3e39208"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0009",
+              "score": 0.016175,
+              "snippet": "sending reminders but where the bill had not been finally prepared, the claim made by a claimant is the accrual of the cause of action. A dispute arises where t"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0002",
+              "score": 0.016129,
+              "snippet": "to an order of reference under s. 20, it is necessary that there should be an arbitration agreement and secondly, difference must arise to which this agreement "
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-d49d61fc4803b680",
+              "passage_id": "sc-d49d61fc4803b680::p0021",
+              "score": 0.016092,
+              "snippet": "of the Arbitration Act, 1940, it is necessary that there should be an arbitration agreement and secondly differences must arise to which the agreement in questi"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0007",
+              "score": 0.015625,
+              "snippet": "agreement applies, they or any of them, instead of proceeding under Chapter II, may apply to a court having jurisdiction in the matter to which the agreement re"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-d49d61fc4803b680",
+              "passage_id": "sc-d49d61fc4803b680::p0018",
+              "score": 0.015192,
+              "snippet": "final bills payable as aforesaid has been made, the Contractor may if he so desires, reconsider his position in respect of the disputed portion of the final bil"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-4c4284c9c3e39208",
+            "sc-4c4284c9c3e39208",
+            "sc-d49d61fc4803b680",
+            "sc-4c4284c9c3e39208",
+            "sc-d49d61fc4803b680"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0009",
+              "score": -0.36531,
+              "snippet": "sending reminders but where the bill had not been finally prepared, the claim made by a claimant is the accrual of the cause of action. A dispute arises where t"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0007",
+              "score": -0.57906,
+              "snippet": "agreement applies, they or any of them, instead of proceeding under Chapter II, may apply to a court having jurisdiction in the matter to which the agreement re"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-d49d61fc4803b680",
+              "passage_id": "sc-d49d61fc4803b680::p0021",
+              "score": -0.58894,
+              "snippet": "of the Arbitration Act, 1940, it is necessary that there should be an arbitration agreement and secondly differences must arise to which the agreement in questi"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0002",
+              "score": -0.60692,
+              "snippet": "to an order of reference under s. 20, it is necessary that there should be an arbitration agreement and secondly, difference must arise to which this agreement "
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0008",
+              "score": -0.7704,
+              "snippet": "the appellant became entitled to the payment from that date and the cause of action under article 137 arose from that date. But in order to be entitled to ask f"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-4c4284c9c3e39208",
+            "sc-4c4284c9c3e39208",
+            "sc-d49d61fc4803b680",
+            "sc-4c4284c9c3e39208",
+            "sc-4c4284c9c3e39208"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0009",
+              "score": 1.22993,
+              "snippet": "sending reminders but where the bill had not been finally prepared, the claim made by a claimant is the accrual of the cause of action. A dispute arises where t"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0007",
+              "score": 0.89785,
+              "snippet": "agreement applies, they or any of them, instead of proceeding under Chapter II, may apply to a court having jurisdiction in the matter to which the agreement re"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-d49d61fc4803b680",
+              "passage_id": "sc-d49d61fc4803b680::p0021",
+              "score": 0.89655,
+              "snippet": "of the Arbitration Act, 1940, it is necessary that there should be an arbitration agreement and secondly differences must arise to which the agreement in questi"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0002",
+              "score": 0.86115,
+              "snippet": "to an order of reference under s. 20, it is necessary that there should be an arbitration agreement and secondly, difference must arise to which this agreement "
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-4c4284c9c3e39208",
+              "passage_id": "sc-4c4284c9c3e39208::p0008",
+              "score": 0.60374,
+              "snippet": "the appellant became entitled to the payment from that date and the cause of action under article 137 arose from that date. But in order to be entitled to ask f"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-4c4284c9c3e39208",
+            "sc-4c4284c9c3e39208",
+            "sc-d49d61fc4803b680",
+            "sc-4c4284c9c3e39208",
+            "sc-4c4284c9c3e39208"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q06",
+      "question": "How does the judgment discuss refusing arbitration referral where the claims are ex facie time-barred?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "sc-abaf0e20b5b849c1"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0055",
+              "score": 0.016393,
+              "snippet": "ex facie time barred and dead, or there is no subsisting dispute. Paragraph 148 of the judgment reads as follows: 19 (2021) 2 SCC 1.  “148. Section 43(1) of the"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0054",
+              "score": 0.016022,
+              "snippet": "rightly holds that Patel Engg. Ltd. has been legislatively overruled and hence would not apply even post omission of sub-section (6-A) to Section 11 of the Arbi"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0058",
+              "score": 0.015524,
+              "snippet": "paragraph 244.4 it was concluded that: “244.4. The court should refer a matter if the validity of the arbitration agreement cannot be determined on a prima faci"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0061",
+              "score": 0.014964,
+              "snippet": "payment of the amounts due under the Tender Document.” 24  The period of limitation for issuing notice of arbitration would not get extended by mere exchange of"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0052",
+              "score": 0.014943,
+              "snippet": "statute of limitations is classified as substantive (extinguishing the claim) or procedural (barring the remedy) in the private international law sense.  35. Th"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0055",
+              "score": -0.15053,
+              "snippet": "ex facie time barred and dead, or there is no subsisting dispute. Paragraph 148 of the judgment reads as follows: 19 (2021) 2 SCC 1.  “148. Section 43(1) of the"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0026",
+              "score": -0.50844,
+              "snippet": "letter dated 29.04.2020, which was rejected by BSNL vide its reply dated  09.06.2020. The application under Section 11 was filed before the High Court on 24.07."
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0054",
+              "score": -0.50959,
+              "snippet": "rightly holds that Patel Engg. Ltd. has been legislatively overruled and hence would not apply even post omission of sub-section (6-A) to Section 11 of the Arbi"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0058",
+              "score": -0.60651,
+              "snippet": "paragraph 244.4 it was concluded that: “244.4. The court should refer a matter if the validity of the arbitration agreement cannot be determined on a prima faci"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0059",
+              "score": -0.83442,
+              "snippet": "the rule is to refer the disputes to arbitration, otherwise it would encroach upon what is essentially a matter to be determined by the tribunal.  38. Applying "
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0055",
+              "score": 1.60087,
+              "snippet": "ex facie time barred and dead, or there is no subsisting dispute. Paragraph 148 of the judgment reads as follows: 19 (2021) 2 SCC 1.  “148. Section 43(1) of the"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0054",
+              "score": 1.08157,
+              "snippet": "rightly holds that Patel Engg. Ltd. has been legislatively overruled and hence would not apply even post omission of sub-section (6-A) to Section 11 of the Arbi"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0026",
+              "score": 1.03491,
+              "snippet": "letter dated 29.04.2020, which was rejected by BSNL vide its reply dated  09.06.2020. The application under Section 11 was filed before the High Court on 24.07."
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0058",
+              "score": 0.87004,
+              "snippet": "paragraph 244.4 it was concluded that: “244.4. The court should refer a matter if the validity of the arbitration agreement cannot be determined on a prima faci"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-abaf0e20b5b849c1",
+              "passage_id": "sc-abaf0e20b5b849c1::p0059",
+              "score": 0.51905,
+              "snippet": "the rule is to refer the disputes to arbitration, otherwise it would encroach upon what is essentially a matter to be determined by the tribunal.  38. Applying "
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1",
+            "sc-abaf0e20b5b849c1"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q07",
+      "question": "Does impossibility under Section 56 mean only physical or literal impossibility?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "sc-8fcec41b4f558d04"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0023",
+              "score": 0.016175,
+              "snippet": "Ganga Saran v. Ram Charan(4), where Fazl  (1) See Tamplin Steamship Co. Ltd. v. Anglo-Mexican Petroleum Products Co. Ltd.[1916] 2 A.C. 397, 403.  (2) [1942] A.C"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0001",
+              "score": 0.016092,
+              "snippet": "56 of the Indian Contract Act.. The view that s. 56 applies only to cases of physical impossibility and that where this section is not applicable recourse can b"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0032",
+              "score": 0.015697,
+              "snippet": "law as a result of which the courts could exercise a wider power in this regard than they used to do previously. \"The principle remains the same\", thus observed"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0024",
+              "score": 0.01535,
+              "snippet": "that section 56 of the Contract Act applies only to cases of physical impossibility and that where this section is not applicable, recourse can be had to the pr"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0000",
+              "score": 0.014809,
+              "snippet": "PETITIONER: SATYABRATA GHOSE Vs.  RESPONDENT: MUGNEERAM BANGUR & CO., AND ANOTHER  DATE OF JUDGMENT: 16/11/1953  BENCH: MUKHERJEA, B.K.  BENCH: MUKHERJEA, B.K. "
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0001",
+              "score": 0.1216,
+              "snippet": "56 of the Indian Contract Act.. The view that s. 56 applies only to cases of physical impossibility and that where this section is not applicable recourse can b"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0024",
+              "score": 0.05295,
+              "snippet": "that section 56 of the Contract Act applies only to cases of physical impossibility and that where this section is not applicable, recourse can be had to the pr"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0023",
+              "score": -0.04295,
+              "snippet": "Ganga Saran v. Ram Charan(4), where Fazl  (1) See Tamplin Steamship Co. Ltd. v. Anglo-Mexican Petroleum Products Co. Ltd.[1916] 2 A.C. 397, 403.  (2) [1942] A.C"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0032",
+              "score": -0.15978,
+              "snippet": "law as a result of which the courts could exercise a wider power in this regard than they used to do previously. \"The principle remains the same\", thus observed"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-03d72be4fab2889e",
+              "passage_id": "sc-03d72be4fab2889e::p0017",
+              "score": -0.4246,
+              "snippet": "legislative purpose. In our view, this maxim can be pressed into service only if it is permissible to extract another reasonable meaning from the plain words us"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04",
+            "sc-03d72be4fab2889e"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0001",
+              "score": 1.58434,
+              "snippet": "56 of the Indian Contract Act.. The view that s. 56 applies only to cases of physical impossibility and that where this section is not applicable recourse can b"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0024",
+              "score": 1.44779,
+              "snippet": "that section 56 of the Contract Act applies only to cases of physical impossibility and that where this section is not applicable, recourse can be had to the pr"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0023",
+              "score": 1.33381,
+              "snippet": "Ganga Saran v. Ram Charan(4), where Fazl  (1) See Tamplin Steamship Co. Ltd. v. Anglo-Mexican Petroleum Products Co. Ltd.[1916] 2 A.C. 397, 403.  (2) [1942] A.C"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-8fcec41b4f558d04",
+              "passage_id": "sc-8fcec41b4f558d04::p0032",
+              "score": 1.13326,
+              "snippet": "law as a result of which the courts could exercise a wider power in this regard than they used to do previously. \"The principle remains the same\", thus observed"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-03d72be4fab2889e",
+              "passage_id": "sc-03d72be4fab2889e::p0017",
+              "score": 0.71299,
+              "snippet": "legislative purpose. In our view, this maxim can be pressed into service only if it is permissible to extract another reasonable meaning from the plain words us"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04",
+            "sc-8fcec41b4f558d04",
+            "sc-03d72be4fab2889e"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q08",
+      "question": "What features distinguish an arbitration agreement from a different form of expert decision?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "sc-cda23a965265eca6"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0017",
+              "score": 0.016282,
+              "snippet": "equal obligation of fairness towards both sides,  (5) That the judgment of the parties to refer their disputes to the decision of the tribunal must be intended "
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0020",
+              "score": 0.016092,
+              "snippet": "conclusive tests, by and large, one can follow a set of guidelines in deciding whether the agreement is to refer an issue to an expert or whether the parties ha"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0018",
+              "score": 0.015188,
+              "snippet": "paragraph 2-014, the question: How to distinguish between an expert determination and arbitration, has been examined. It is stated, \"Many cases have been fought"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0035",
+              "score": 0.0151,
+              "snippet": "9. Looking to the scheme of the Memorandum of Understanding and the purpose behind Clauses 9, the learned Single Judge, in our view, has rightly come to the con"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0024",
+              "score": 0.015092,
+              "snippet": "of the Circle shall be final The court relied upon the fact that the reference was to disputes between the parties on which a decision was required to be given "
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0017",
+              "score": -0.31039,
+              "snippet": "equal obligation of fairness towards both sides,  (5) That the judgment of the parties to refer their disputes to the decision of the tribunal must be intended "
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0035",
+              "score": -0.70965,
+              "snippet": "9. Looking to the scheme of the Memorandum of Understanding and the purpose behind Clauses 9, the learned Single Judge, in our view, has rightly come to the con"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0020",
+              "score": -0.77096,
+              "snippet": "conclusive tests, by and large, one can follow a set of guidelines in deciding whether the agreement is to refer an issue to an expert or whether the parties ha"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0016",
+              "score": -0.79665,
+              "snippet": "have also listed certain other consideration which are relevant to this question, although not conclusive on the point. Among the attributes which must be prese"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0018",
+              "score": -0.85508,
+              "snippet": "paragraph 2-014, the question: How to distinguish between an expert determination and arbitration, has been examined. It is stated, \"Many cases have been fought"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0017",
+              "score": 1.3224,
+              "snippet": "equal obligation of fairness towards both sides,  (5) That the judgment of the parties to refer their disputes to the decision of the tribunal must be intended "
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0035",
+              "score": 0.68624,
+              "snippet": "9. Looking to the scheme of the Memorandum of Understanding and the purpose behind Clauses 9, the learned Single Judge, in our view, has rightly come to the con"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0020",
+              "score": 0.67261,
+              "snippet": "conclusive tests, by and large, one can follow a set of guidelines in deciding whether the agreement is to refer an issue to an expert or whether the parties ha"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0016",
+              "score": 0.55923,
+              "snippet": "have also listed certain other consideration which are relevant to this question, although not conclusive on the point. Among the attributes which must be prese"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-cda23a965265eca6",
+              "passage_id": "sc-cda23a965265eca6::p0024",
+              "score": 0.49442,
+              "snippet": "of the Circle shall be final The court relied upon the fact that the reference was to disputes between the parties on which a decision was required to be given "
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6",
+            "sc-cda23a965265eca6"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q09",
+      "question": "In the supplied Indian Contract Act extract, what compensation does Section 74 describe when a contract names a penalty or a sum payable on breach?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "statute-contract-extract"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0015",
+              "score": 0.016393,
+              "snippet": "detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over  that agreed upon for the first, but not the sum of money whic"
+            },
+            {
+              "rank": 2,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0002",
+              "score": 0.016022,
+              "snippet": "bound to repay the amount to B.  (b)A railway company refuses to deliver up certain goods to the consignee, except upon the payment of an illegal charge for  ca"
+            },
+            {
+              "rank": 3,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0019",
+              "score": 0.015837,
+              "snippet": "instalment, the whole shall become due. This stipulation is not by way of penalty, and the contract may be  enforced according to its terms.  (g) A borrows Rs. "
+            },
+            {
+              "rank": 4,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0010",
+              "score": 0.015475,
+              "snippet": "obliged to procure another at a higher  price than that which he was to have paid to A, and is prevented from performing a contract which B had made with a thir"
+            },
+            {
+              "rank": 5,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0011",
+              "score": 0.015385,
+              "snippet": "the contract between B and C. A builds the house so badly that,  before the first of January, it falls down and has to be re-built by B, who, in consequence, lo"
+            }
+          ],
+          "top5_doc_ids": [
+            "statute-contract-extract",
+            "statute-contract-extract",
+            "statute-contract-extract",
+            "statute-contract-extract",
+            "statute-contract-extract"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0015",
+              "score": -0.76155,
+              "snippet": "detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over  that agreed upon for the first, but not the sum of money whic"
+            },
+            {
+              "rank": 2,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0016",
+              "score": -1.0671,
+              "snippet": "be a stipulation by  way of penalty.]  Exception.—When any person enters into any bail-bond, recognizance or other instrument of the  same nature, or, under the"
+            },
+            {
+              "rank": 3,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0010",
+              "score": -1.12844,
+              "snippet": "obliged to procure another at a higher  price than that which he was to have paid to A, and is prevented from performing a contract which B had made with a thir"
+            },
+            {
+              "rank": 4,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0018",
+              "score": -1.13928,
+              "snippet": "months, with a stipulation  that, in case of default, interest shall be payable at the rate of 75 per cent. from the date of default. This is a stipulation by w"
+            },
+            {
+              "rank": 5,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0011",
+              "score": -1.14252,
+              "snippet": "the contract between B and C. A builds the house so badly that,  before the first of January, it falls down and has to be re-built by B, who, in consequence, lo"
+            }
+          ],
+          "top5_doc_ids": [
+            "statute-contract-extract",
+            "statute-contract-extract",
+            "statute-contract-extract",
+            "statute-contract-extract",
+            "statute-contract-extract"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0015",
+              "score": 0.87559,
+              "snippet": "detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over  that agreed upon for the first, but not the sum of money whic"
+            },
+            {
+              "rank": 2,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0016",
+              "score": 0.37327,
+              "snippet": "be a stipulation by  way of penalty.]  Exception.—When any person enters into any bail-bond, recognizance or other instrument of the  same nature, or, under the"
+            },
+            {
+              "rank": 3,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0018",
+              "score": 0.25925,
+              "snippet": "months, with a stipulation  that, in case of default, interest shall be payable at the rate of 75 per cent. from the date of default. This is a stipulation by w"
+            },
+            {
+              "rank": 4,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0019",
+              "score": 0.25587,
+              "snippet": "instalment, the whole shall become due. This stipulation is not by way of penalty, and the contract may be  enforced according to its terms.  (g) A borrows Rs. "
+            },
+            {
+              "rank": 5,
+              "document_id": "statute-contract-extract",
+              "passage_id": "statute-contract-extract::p0010",
+              "score": 0.21312,
+              "snippet": "obliged to procure another at a higher  price than that which he was to have paid to A, and is prevented from performing a contract which B had made with a thir"
+            }
+          ],
+          "top5_doc_ids": [
+            "statute-contract-extract",
+            "statute-contract-extract",
+            "statute-contract-extract",
+            "statute-contract-extract",
+            "statute-contract-extract"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "Q10",
+      "question": "Can a contractor claim unpaid money or seek arbitration if they dispute a no-dues certificate or full-and-final settlement signed under pressure?",
+      "pool_size": 20,
+      "reference_doc_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12"
+      ],
+      "orders": {
+        "hybrid": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0052",
+              "score": 0.016282,
+              "snippet": "amount in full and final settlement and he has no further claim. This Court following L. K. Ahuja held that whether the contract has been fully worked out and w"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0056",
+              "score": 0.015873,
+              "snippet": "considered a clause in the contract which required the contractor to give a no claim certificate in the form required by Railways after the final measurement is"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0041",
+              "score": 0.015808,
+              "snippet": "19.5.1981; that thereafter he had made a fresh claim on 1.6.1981 which was rejected on 12.8.1981; and that the contractor did not take action and sought referen"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0070",
+              "score": 0.015625,
+              "snippet": "and disputes. On such settlement, the amount agreed is paid and the contractor also issues a discharge voucher/no claim certificate/full and final receipt. Afte"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0035",
+              "score": 0.015152,
+              "snippet": "a mixed question of fact and law, and if there is a dispute in regard to that question, that is arbitrable. But there is an exception. Where both parties to a c"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        },
+        "pointwise_bce": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0035",
+              "score": -0.5722,
+              "snippet": "a mixed question of fact and law, and if there is a dispute in regard to that question, that is arbitrable. But there is an exception. Where both parties to a c"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0056",
+              "score": -0.6422,
+              "snippet": "considered a clause in the contract which required the contractor to give a no claim certificate in the form required by Railways after the final measurement is"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0052",
+              "score": -0.6486,
+              "snippet": "amount in full and final settlement and he has no further claim. This Court following L. K. Ahuja held that whether the contract has been fully worked out and w"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0069",
+              "score": -0.70277,
+              "snippet": "tribunal with a specific direction that the said question should be decided in the first instance.  28. Some illustrations (not exhaustive) as to when claims ar"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0070",
+              "score": -0.71535,
+              "snippet": "and disputes. On such settlement, the amount agreed is paid and the contractor also issues a discharge voucher/no claim certificate/full and final receipt. Afte"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        },
+        "pairwise_ranknet": {
+          "top5": [
+            {
+              "rank": 1,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0035",
+              "score": 1.00202,
+              "snippet": "a mixed question of fact and law, and if there is a dispute in regard to that question, that is arbitrable. But there is an exception. Where both parties to a c"
+            },
+            {
+              "rank": 2,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0052",
+              "score": 0.89054,
+              "snippet": "amount in full and final settlement and he has no further claim. This Court following L. K. Ahuja held that whether the contract has been fully worked out and w"
+            },
+            {
+              "rank": 3,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0056",
+              "score": 0.88685,
+              "snippet": "considered a clause in the contract which required the contractor to give a no claim certificate in the form required by Railways after the final measurement is"
+            },
+            {
+              "rank": 4,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0070",
+              "score": 0.83079,
+              "snippet": "and disputes. On such settlement, the amount agreed is paid and the contractor also issues a discharge voucher/no claim certificate/full and final receipt. Afte"
+            },
+            {
+              "rank": 5,
+              "document_id": "sc-ab2a746e4d3deaf9",
+              "passage_id": "sc-ab2a746e4d3deaf9::p0069",
+              "score": 0.80494,
+              "snippet": "tribunal with a specific direction that the said question should be decided in the first instance.  28. Some illustrations (not exhaustive) as to when claims ar"
+            }
+          ],
+          "top5_doc_ids": [
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9",
+            "sc-ab2a746e4d3deaf9"
+          ],
+          "first_ref_doc_rank": 1,
+          "document_metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_5": 1.0
+          },
+          "passage_metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_5": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "sample_hard_negative": {
+    "row_id": 2,
+    "question_id": "TQ01",
+    "case_family_id": "family-a330c08ff684ecce",
+    "split_role": "train",
+    "question": "Under Section 74 of the Contract Act, can a party forfeit earnest money without proving actual loss or damage?",
+    "document_id": "sc-45e5c37cca63743f",
+    "passage_id": "sc-45e5c37cca63743f::p0131",
+    "offset_start": 114597,
+    "offset_end": 115666,
+    "exact_passage": "Section 33 of the Act, it may issue an order temporarily restraining the party from carrying on such act, until the conclusion of such inquiry or until further orders, without giving notice to such party where it deems it necessary. This power has to be exercised by the Commission sparingly and under compelling and exceptional circumstances. The Commission, while recording a reasoned order, inter alia, should: (a) record its satisfaction (which has to be of much higher degree than formation of a prima facie view under Section 26(1) of the Act) in clear terms that an act in contravention of the stated provisions has been committed and continues to be committed or is about to be committed; (b) it is\n\nnecessary to issue order of restraint and (c) from the record before the Commission, there is every likelihood that the party to the lis would suffer irreparable and irretrievable damage, or there is definite apprehension that it would have adverse effect on competition in the market. The power under Section 33 of the Act, to pass a temporary restraint order,",
+    "label": 0,
+    "negative_type": "hard_negative_cross_family",
+    "selection_basis": "bm25_hard_negative_cross_family",
+    "reason": "Hard negative from unrelated train case (sc-45e5c37cca63743f); shares terms (BM25=16.23) but addresses a different dispute."
+  }
+}

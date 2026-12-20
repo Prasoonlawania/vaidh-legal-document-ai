@@ -1,0 +1,15 @@
+{
+  "base_model": "prajjwal1/bert-tiny",
+  "seed": 42,
+  "epochs_requested": 10,
+  "best_dev_macro_f1": 0.7564,
+  "learning_rate": 0.0002,
+  "batch_size": 16,
+  "max_length": 160,
+  "splits": {
+    "train": 80,
+    "dev": 10,
+    "public_eval": 10
+  },
+  "model_role": "fine-tuned pretrained sequence classifier; backbone and classification head updated"
+}

@@ -1,0 +1,211 @@
+{
+  "model_name": "prajjwal1/bert-tiny",
+  "device": "cpu",
+  "seed": 42,
+  "epochs_requested": 10,
+  "best_epoch": 10,
+  "best_dev_macro_f1": 0.7564,
+  "learning_rate": 0.0002,
+  "batch_size": 16,
+  "max_length": 160,
+  "splits": {
+    "train": {
+      "meetings": 80,
+      "spans": 3893
+    },
+    "dev": {
+      "meetings": 10,
+      "spans": 316
+    },
+    "public_eval": {
+      "meetings": 10,
+      "spans": 337
+    }
+  },
+  "initial_pretrained_encoder_public_eval": {
+    "macro_f1": 0.0062,
+    "accuracy": 0.0386,
+    "total_spans": 337,
+    "per_class": [
+      {
+        "label": "OTHER",
+        "support": 34,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "FACT",
+        "support": 41,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "LEGAL_REFERENCE",
+        "support": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "LEGAL_INTERPRETATION",
+        "support": 13,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "DOCUMENT_STATUS",
+        "support": 16,
+        "precision": 0.0393,
+        "recall": 0.8125,
+        "f1": 0.0749
+      },
+      {
+        "label": "ACTION_ITEM",
+        "support": 58,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "DECISION",
+        "support": 37,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "RECOMMENDATION",
+        "support": 45,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "OPEN_QUESTION",
+        "support": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "RISK",
+        "support": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "SCHEDULED_EVENT",
+        "support": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "DEADLINE",
+        "support": 23,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "finetuned_pretrained_encoder_public_eval": {
+    "macro_f1": 0.6832,
+    "accuracy": 0.6795,
+    "total_spans": 337,
+    "per_class": [
+      {
+        "label": "OTHER",
+        "support": 34,
+        "precision": 0.4444,
+        "recall": 0.5882,
+        "f1": 0.5063
+      },
+      {
+        "label": "FACT",
+        "support": 41,
+        "precision": 0.4444,
+        "recall": 0.1951,
+        "f1": 0.2712
+      },
+      {
+        "label": "LEGAL_REFERENCE",
+        "support": 16,
+        "precision": 0.9167,
+        "recall": 0.6875,
+        "f1": 0.7857
+      },
+      {
+        "label": "LEGAL_INTERPRETATION",
+        "support": 13,
+        "precision": 0.7143,
+        "recall": 0.7692,
+        "f1": 0.7407
+      },
+      {
+        "label": "DOCUMENT_STATUS",
+        "support": 16,
+        "precision": 0.2667,
+        "recall": 0.25,
+        "f1": 0.2581
+      },
+      {
+        "label": "ACTION_ITEM",
+        "support": 58,
+        "precision": 0.7903,
+        "recall": 0.8448,
+        "f1": 0.8167
+      },
+      {
+        "label": "DECISION",
+        "support": 37,
+        "precision": 0.5122,
+        "recall": 0.5676,
+        "f1": 0.5385
+      },
+      {
+        "label": "RECOMMENDATION",
+        "support": 45,
+        "precision": 0.7872,
+        "recall": 0.8222,
+        "f1": 0.8043
+      },
+      {
+        "label": "OPEN_QUESTION",
+        "support": 24,
+        "precision": 0.7037,
+        "recall": 0.7917,
+        "f1": 0.7451
+      },
+      {
+        "label": "RISK",
+        "support": 14,
+        "precision": 0.8125,
+        "recall": 0.9286,
+        "f1": 0.8667
+      },
+      {
+        "label": "SCHEDULED_EVENT",
+        "support": 16,
+        "precision": 0.8824,
+        "recall": 0.9375,
+        "f1": 0.9091
+      },
+      {
+        "label": "DEADLINE",
+        "support": 23,
+        "precision": 0.9565,
+        "recall": 0.9565,
+        "f1": 0.9565
+      }
+    ]
+  },
+  "macro_f1_gain": 0.677,
+  "training_seconds": 308.95,
+  "public_eval_used_for_model_selection": false,
+  "meeting_ids_disjoint": true
+}

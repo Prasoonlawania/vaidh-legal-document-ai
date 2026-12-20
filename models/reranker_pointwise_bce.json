@@ -1,0 +1,52 @@
+{
+  "model_name": "reranker_pointwise_bce",
+  "trained_on_pairs": 56,
+  "validation_pairs_held_out": 16,
+  "feature_names": [
+    "bm25_scaled",
+    "dense_cosine",
+    "unigram_recall",
+    "unigram_precision",
+    "bigram_overlap",
+    "section_match",
+    "negation_match",
+    "length_ratio"
+  ],
+  "weights": [
+    0.051154,
+    0.265369,
+    0.138293,
+    0.118172,
+    0.124788,
+    0.156661,
+    -0.009432,
+    -0.055797
+  ],
+  "bias": -1.196747,
+  "scaler_mean": [
+    0.821331,
+    0.462067,
+    0.427809,
+    0.059477,
+    0.10838,
+    -0.035714,
+    0.214286,
+    0.530456
+  ],
+  "scaler_std": [
+    0.215961,
+    0.196614,
+    0.171317,
+    0.024379,
+    0.138617,
+    0.351745,
+    0.410326,
+    0.063038
+  ],
+  "l2_reg": 0.5,
+  "train_log": {
+    "final_loss": 0.48789,
+    "nit": 9,
+    "success": true
+  }
+}

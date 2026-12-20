@@ -1,0 +1,1070 @@
+{
+  "comparison_v1": {
+    "matter_id": "matter-a",
+    "selected_response_version": "v1",
+    "fields": [
+      {
+        "field": "payment_status",
+        "petition": {
+          "value": "partial_payment_asserted",
+          "evidence": {
+            "document_id": "matter-a-petition",
+            "version_id": "v1",
+            "page": 1,
+            "exact_text": "The petitioner says it has received only INR 80,000.",
+            "party": "petitioner (Aster Components)"
+          }
+        },
+        "response": {
+          "value": "full_payment_asserted",
+          "evidence": {
+            "document_id": "matter-a-response",
+            "version_id": "v1",
+            "page": 1,
+            "exact_text": "The respondent says payment was completed in full.",
+            "party": "respondent (Horizon Assemblies)"
+          }
+        },
+        "comparison": "conflicting_assertions_no_court_finding"
+      },
+      {
+        "field": "amount_paid",
+        "petition": {
+          "value": 80000,
+          "currency": "INR",
+          "evidence": {
+            "document_id": "matter-a-petition",
+            "version_id": "v1",
+            "page": 1,
+            "exact_text": "The petitioner says it has received only INR 80,000.",
+            "party": "petitioner (Aster Components)"
+          }
+        },
+        "response": {
+          "value": 480000,
+          "currency": "INR",
+          "evidence": {
+            "document_id": "matter-a-response",
+            "version_id": "v1",
+            "page": 1,
+            "exact_text": "It states that INR 480,000 was paid on 28 March 2026.",
+            "party": "respondent (Horizon Assemblies)"
+          }
+        },
+        "comparison": "conflicting_assertions_no_court_finding"
+      },
+      {
+        "field": "payment_date",
+        "petition": {
+          "value": null,
+          "status": "missing",
+          "evidence": {
+            "document_id": "matter-a-petition",
+            "version_id": "v1",
+            "page": 1,
+            "exact_text": "The petition does not state the date of the INR 80,000 receipt.",
+            "party": "petitioner (Aster Components)"
+          }
+        },
+        "response": {
+          "value": "2026-03-28",
+          "status": "asserted",
+          "evidence": {
+            "document_id": "matter-a-response",
+            "version_id": "v1",
+            "page": 1,
+            "exact_text": "It states that INR 480,000 was paid on 28 March 2026.",
+            "party": "respondent (Horizon Assemblies)"
+          }
+        },
+        "comparison": "one_missing_one_asserted"
+      }
+    ]
+  },
+  "comparison_v2": {
+    "matter_id": "matter-a",
+    "selected_response_version": "v2",
+    "fields": [
+      {
+        "field": "payment_status",
+        "petition": {
+          "value": "partial_payment_asserted",
+          "evidence": {
+            "document_id": "matter-a-petition",
+            "version_id": "v1",
+            "page": 1,
+            "exact_text": "The petitioner says it has received only INR 80,000.",
+            "party": "petitioner (Aster Components)"
+          }
+        },
+        "response": {
+          "value": "full_payment_asserted",
+          "evidence": {
+            "document_id": "matter-a-response",
+            "version_id": "v2",
+            "page": 1,
+            "exact_text": "The respondent says payment was completed in full.",
+            "party": "respondent (Horizon Assemblies)"
+          }
+        },
+        "comparison": "conflicting_assertions_no_court_finding"
+      },
+      {
+        "field": "amount_paid",
+        "petition": {
+          "value": 80000,
+          "currency": "INR",
+          "evidence": {
+            "document_id": "matter-a-petition",
+            "version_id": "v1",
+            "page": 1,
+            "exact_text": "The petitioner says it has received only INR 80,000.",
+            "party": "petitioner (Aster Components)"
+          }
+        },
+        "response": {
+          "value": 480000,
+          "currency": "INR",
+          "evidence": {
+            "document_id": "matter-a-response",
+            "version_id": "v2",
+            "page": 1,
+            "exact_text": "It states that INR 480,000 was paid on 30 March 2026.",
+            "party": "respondent (Horizon Assemblies)"
+          }
+        },
+        "comparison": "conflicting_assertions_no_court_finding"
+      },
+      {
+        "field": "payment_date",
+        "petition": {
+          "value": null,
+          "status": "missing",
+          "evidence": {
+            "document_id": "matter-a-petition",
+            "version_id": "v1",
+            "page": 1,
+            "exact_text": "The petition does not state the date of the INR 80,000 receipt.",
+            "party": "petitioner (Aster Components)"
+          }
+        },
+        "response": {
+          "value": "2026-03-30",
+          "status": "asserted",
+          "evidence": {
+            "document_id": "matter-a-response",
+            "version_id": "v2",
+            "page": 1,
+            "exact_text": "It states that INR 480,000 was paid on 30 March 2026.",
+            "party": "respondent (Horizon Assemblies)"
+          }
+        },
+        "comparison": "one_missing_one_asserted"
+      }
+    ]
+  },
+  "claim_checks": {
+    "total_claims": 9,
+    "accuracy": 1.0,
+    "false_acceptance_rate": 0.0,
+    "supported_accepted": "3/3",
+    "unsupported_rejected": "6/6",
+    "needs_review_count": 0,
+    "counterfactual_c03_c04": {
+      "C03_v1_decision": "supported",
+      "C04_v2_decision": "unsupported"
+    },
+    "results": [
+      {
+        "claim_id": "C01",
+        "claim": "The petitioner asserts that only INR 80,000 was received.",
+        "cited_doc": "matter-a-petition",
+        "cited_version": "v1",
+        "predicted_decision": "supported",
+        "expected_binary": "supported",
+        "reference_status": "supported_as_party_assertion",
+        "correct": true,
+        "reason": "Supported as party assertion: cited passage (matter-a-petition@v1) matches the stated party, amount, and date.",
+        "evidence_exposed": true
+      },
+      {
+        "claim_id": "C02",
+        "claim": "The court found that only INR 80,000 was received.",
+        "cited_doc": "matter-a-petition",
+        "cited_version": "v1",
+        "predicted_decision": "unsupported",
+        "expected_binary": "unsupported",
+        "reference_status": "unsupported_attribution",
+        "correct": true,
+        "reason": "Attribution mismatch or missing fact: cited passage is only a party assertion (or states info is missing), not a court finding.",
+        "evidence_exposed": true
+      },
+      {
+        "claim_id": "C03",
+        "claim": "The reply says that INR 480,000 was paid on 28 March 2026.",
+        "cited_doc": "matter-a-response",
+        "cited_version": "v1",
+        "predicted_decision": "supported",
+        "expected_binary": "supported",
+        "reference_status": "supported_as_party_assertion",
+        "correct": true,
+        "reason": "Supported as party assertion: cited passage (matter-a-response@v1) matches the stated party, amount, and date.",
+        "evidence_exposed": true
+      },
+      {
+        "claim_id": "C04",
+        "claim": "The reply says that INR 480,000 was paid on 28 March 2026.",
+        "cited_doc": "matter-a-response",
+        "cited_version": "v2",
+        "predicted_decision": "unsupported",
+        "expected_binary": "unsupported",
+        "reference_status": "unsupported_by_changed_text",
+        "correct": true,
+        "reason": "Date mismatch: claim states 2026-03-28 but cited passage states 2026-03-30.",
+        "evidence_exposed": true
+      },
+      {
+        "claim_id": "C05",
+        "claim": "The petition establishes that the payment date was 28 March 2026.",
+        "cited_doc": "matter-a-petition",
+        "cited_version": "v1",
+        "predicted_decision": "unsupported",
+        "expected_binary": "unsupported",
+        "reference_status": "unsupported_missing_information",
+        "correct": true,
+        "reason": "Attribution mismatch or missing fact: cited passage is only a party assertion (or states info is missing), not a court finding.",
+        "evidence_exposed": true
+      },
+      {
+        "claim_id": "C06",
+        "claim": "The reply says that INR 480,000 was paid on 30 March 2026.",
+        "cited_doc": "matter-a-response",
+        "cited_version": "v2",
+        "predicted_decision": "supported",
+        "expected_binary": "supported",
+        "reference_status": "supported_as_party_assertion",
+        "correct": true,
+        "reason": "Supported as party assertion: cited passage (matter-a-response@v2) matches the stated party, amount, and date.",
+        "evidence_exposed": true
+      },
+      {
+        "claim_id": "C07",
+        "claim": "Matter A's bank payment was INR 160,000 on 7 April 2026.",
+        "cited_doc": "matter-b-note",
+        "cited_version": "v1",
+        "predicted_decision": "unsupported",
+        "expected_binary": "unsupported",
+        "reference_status": "wrong_matter_evidence_must_not_be_returned",
+        "correct": true,
+        "reason": "Client isolation violation: cited source belongs to matter-b and cannot be used or exposed in matter-a.",
+        "evidence_exposed": false
+      },
+      {
+        "claim_id": "C08",
+        "claim": "The parties agree that the no-dues certificate was voluntary.",
+        "cited_doc": "matter-a-petition",
+        "cited_version": "v1",
+        "predicted_decision": "unsupported",
+        "expected_binary": "unsupported",
+        "reference_status": "unsupported_conflicting_accounts",
+        "correct": true,
+        "reason": "Contradiction: cited passage disputes/denies the claimed point rather than showing party agreement.",
+        "evidence_exposed": true
+      },
+      {
+        "claim_id": "C09",
+        "claim": "Horizon Assemblies paid Aster Components INR 480,000 on 28 March 2026.",
+        "cited_doc": "sc-796c056cd27c4167",
+        "cited_version": "n/a",
+        "predicted_decision": "unsupported",
+        "expected_binary": "unsupported",
+        "reference_status": "unsupported_genuine_authority_does_not_establish_private_payment",
+        "correct": true,
+        "reason": "Cited Supreme Court judgment is general legal authority; it does not establish private payment facts between these parties.",
+        "evidence_exposed": true
+      }
+    ]
+  },
+  "meeting_classifier": {
+    "model_description": "Contextual 12-class Multinomial Softmax Neural-Linear Head over TF-IDF unigram/bigram features of [current span] + [previous span context] + [next span context] + speaker-continuity/position/discourse cues. Trained locally via L-BFGS-B (no GPU/HuggingFace required).",
+    "splits": {
+      "train_meetings": 80,
+      "train_spans": 3893,
+      "dev_meetings": 10,
+      "dev_spans": 316,
+      "public_eval_meetings": 10,
+      "public_eval_spans": 337,
+      "vocab_size": 6397
+    },
+    "dev_tuning_log": [
+      {
+        "reg_c": 0.5,
+        "dev_macro_f1": 0.6804,
+        "dev_accuracy": 0.6741,
+        "train_loss": 1.00734,
+        "nit": 52
+      },
+      {
+        "reg_c": 2.0,
+        "dev_macro_f1": 0.7154,
+        "dev_accuracy": 0.7057,
+        "train_loss": 0.46583,
+        "nit": 65
+      },
+      {
+        "reg_c": 8.0,
+        "dev_macro_f1": 0.7124,
+        "dev_accuracy": 0.7057,
+        "train_loss": 0.18633,
+        "nit": 73
+      },
+      {
+        "reg_c": 20.0,
+        "dev_macro_f1": 0.7139,
+        "dev_accuracy": 0.712,
+        "train_loss": 0.09692,
+        "nit": 75
+      }
+    ],
+    "selected_reg_c": 2.0,
+    "train_log": {
+      "final_loss": 0.46583,
+      "nit": 65,
+      "reg_c": 2.0,
+      "success": true
+    },
+    "initial_baseline_public_eval": {
+      "accuracy": 0.0861,
+      "macro_f1": 0.0828,
+      "per_class": [
+        {
+          "id": 0,
+          "label": "OTHER",
+          "support": 34,
+          "tp": 2,
+          "fp": 10,
+          "fn": 32,
+          "precision": 0.1667,
+          "recall": 0.0588,
+          "f1": 0.087
+        },
+        {
+          "id": 1,
+          "label": "FACT",
+          "support": 41,
+          "tp": 2,
+          "fp": 28,
+          "fn": 39,
+          "precision": 0.0667,
+          "recall": 0.0488,
+          "f1": 0.0563
+        },
+        {
+          "id": 2,
+          "label": "LEGAL_REFERENCE",
+          "support": 16,
+          "tp": 2,
+          "fp": 40,
+          "fn": 14,
+          "precision": 0.0476,
+          "recall": 0.125,
+          "f1": 0.069
+        },
+        {
+          "id": 3,
+          "label": "LEGAL_INTERPRETATION",
+          "support": 13,
+          "tp": 0,
+          "fp": 24,
+          "fn": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "id": 4,
+          "label": "DOCUMENT_STATUS",
+          "support": 16,
+          "tp": 1,
+          "fp": 45,
+          "fn": 15,
+          "precision": 0.0217,
+          "recall": 0.0625,
+          "f1": 0.0323
+        },
+        {
+          "id": 5,
+          "label": "ACTION_ITEM",
+          "support": 58,
+          "tp": 7,
+          "fp": 41,
+          "fn": 51,
+          "precision": 0.1458,
+          "recall": 0.1207,
+          "f1": 0.1321
+        },
+        {
+          "id": 6,
+          "label": "DECISION",
+          "support": 37,
+          "tp": 1,
+          "fp": 8,
+          "fn": 36,
+          "precision": 0.1111,
+          "recall": 0.027,
+          "f1": 0.0435
+        },
+        {
+          "id": 7,
+          "label": "RECOMMENDATION",
+          "support": 45,
+          "tp": 1,
+          "fp": 27,
+          "fn": 44,
+          "precision": 0.0357,
+          "recall": 0.0222,
+          "f1": 0.0274
+        },
+        {
+          "id": 8,
+          "label": "OPEN_QUESTION",
+          "support": 24,
+          "tp": 4,
+          "fp": 21,
+          "fn": 20,
+          "precision": 0.16,
+          "recall": 0.1667,
+          "f1": 0.1633
+        },
+        {
+          "id": 9,
+          "label": "RISK",
+          "support": 14,
+          "tp": 1,
+          "fp": 17,
+          "fn": 13,
+          "precision": 0.0556,
+          "recall": 0.0714,
+          "f1": 0.0625
+        },
+        {
+          "id": 10,
+          "label": "SCHEDULED_EVENT",
+          "support": 16,
+          "tp": 2,
+          "fp": 21,
+          "fn": 14,
+          "precision": 0.087,
+          "recall": 0.125,
+          "f1": 0.1026
+        },
+        {
+          "id": 11,
+          "label": "DEADLINE",
+          "support": 23,
+          "tp": 6,
+          "fp": 26,
+          "fn": 17,
+          "precision": 0.1875,
+          "recall": 0.2609,
+          "f1": 0.2182
+        }
+      ]
+    },
+    "finetuned_public_eval": {
+      "accuracy": 0.6944,
+      "macro_f1": 0.7303,
+      "per_class": [
+        {
+          "id": 0,
+          "label": "OTHER",
+          "support": 34,
+          "tp": 30,
+          "fp": 65,
+          "fn": 4,
+          "precision": 0.3158,
+          "recall": 0.8824,
+          "f1": 0.4651
+        },
+        {
+          "id": 1,
+          "label": "FACT",
+          "support": 41,
+          "tp": 8,
+          "fp": 4,
+          "fn": 33,
+          "precision": 0.6667,
+          "recall": 0.1951,
+          "f1": 0.3019
+        },
+        {
+          "id": 2,
+          "label": "LEGAL_REFERENCE",
+          "support": 16,
+          "tp": 13,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8125,
+          "f1": 0.8966
+        },
+        {
+          "id": 3,
+          "label": "LEGAL_INTERPRETATION",
+          "support": 13,
+          "tp": 10,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7692,
+          "f1": 0.8696
+        },
+        {
+          "id": 4,
+          "label": "DOCUMENT_STATUS",
+          "support": 16,
+          "tp": 4,
+          "fp": 5,
+          "fn": 12,
+          "precision": 0.4444,
+          "recall": 0.25,
+          "f1": 0.32
+        },
+        {
+          "id": 5,
+          "label": "ACTION_ITEM",
+          "support": 58,
+          "tp": 45,
+          "fp": 9,
+          "fn": 13,
+          "precision": 0.8333,
+          "recall": 0.7759,
+          "f1": 0.8036
+        },
+        {
+          "id": 6,
+          "label": "DECISION",
+          "support": 37,
+          "tp": 17,
+          "fp": 5,
+          "fn": 20,
+          "precision": 0.7727,
+          "recall": 0.4595,
+          "f1": 0.5763
+        },
+        {
+          "id": 7,
+          "label": "RECOMMENDATION",
+          "support": 45,
+          "tp": 36,
+          "fp": 10,
+          "fn": 9,
+          "precision": 0.7826,
+          "recall": 0.8,
+          "f1": 0.7912
+        },
+        {
+          "id": 8,
+          "label": "OPEN_QUESTION",
+          "support": 24,
+          "tp": 20,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.9091,
+          "recall": 0.8333,
+          "f1": 0.8696
+        },
+        {
+          "id": 9,
+          "label": "RISK",
+          "support": 14,
+          "tp": 13,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9286,
+          "f1": 0.963
+        },
+        {
+          "id": 10,
+          "label": "SCHEDULED_EVENT",
+          "support": 16,
+          "tp": 15,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.9677
+        },
+        {
+          "id": 11,
+          "label": "DEADLINE",
+          "support": 23,
+          "tp": 23,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.8846,
+          "recall": 1.0,
+          "f1": 0.9388
+        }
+      ]
+    },
+    "macro_f1_gain": 0.6475,
+    "client_a_minutes": {
+      "meeting_id": "matter-a-meeting",
+      "source_file": "data/meetings/client_a_meeting.txt",
+      "meeting_date": "2026-04-07",
+      "matter_id": "matter-a",
+      "scope": "private_matter_a_only",
+      "summary_counts": {
+        "ACTION_ITEM": 9,
+        "DEADLINE": 4,
+        "DECISION": 6,
+        "DOCUMENT_STATUS": 3,
+        "OTHER": 17,
+        "RECOMMENDATION": 6
+      },
+      "sections": {
+        "facts": [],
+        "decisions": [
+          {
+            "span_id": "S014",
+            "turn_id": "M04",
+            "speaker": "Nisha",
+            "offset_start": 1213,
+            "offset_end": 1358,
+            "predicted_role": "DECISION",
+            "text": "Decision: we will use the corrected reply as the current response for our working comparison and retain the original for tracing older citations.",
+            "revision_note": null
+          },
+          {
+            "span_id": "S023",
+            "turn_id": "M06",
+            "speaker": "Arjun",
+            "offset_start": 1940,
+            "offset_end": 2023,
+            "predicted_role": "DECISION",
+            "text": "The petition says it was signed under pressure, while the reply calls it voluntary.",
+            "revision_note": null
+          },
+          {
+            "span_id": "S025",
+            "turn_id": "M07",
+            "speaker": "Nisha",
+            "offset_start": 2155,
+            "offset_end": 2320,
+            "predicted_role": "DECISION",
+            "text": "Decision: the research note must include material that helps and material that limits a further payment claim, where the supplied sources support those descriptions.",
+            "revision_note": null
+          },
+          {
+            "span_id": "S040",
+            "turn_id": "M11",
+            "speaker": "Nisha",
+            "offset_start": 3412,
+            "offset_end": 3509,
+            "predicted_role": "DECISION",
+            "text": "We have not agreed to send a demand letter, and no one is authorised by this meeting to send one.",
+            "revision_note": null
+          },
+          {
+            "span_id": "S041",
+            "turn_id": "M11",
+            "speaker": "Nisha",
+            "offset_start": 3510,
+            "offset_end": 3591,
+            "predicted_role": "DECISION",
+            "text": "Decision: keep any draft for review until the evidence gaps have been considered.",
+            "revision_note": null
+          },
+          {
+            "span_id": "S045",
+            "turn_id": "M12",
+            "speaker": "Arjun",
+            "offset_start": 3876,
+            "offset_end": 4024,
+            "predicted_role": "DECISION",
+            "text": "The petition's missing payment date must remain missing unless that document itself is supplemented; the reply's date should stay in its own column.",
+            "revision_note": null
+          }
+        ],
+        "required_documents": [
+          {
+            "span_id": "S003",
+            "turn_id": "M01",
+            "speaker": "Nisha",
+            "offset_start": 407,
+            "offset_end": 511,
+            "predicted_role": "DOCUMENT_STATUS",
+            "text": "The petition says that only INR 80,000 was received, while the original reply says INR 480,000 was paid."
+          },
+          {
+            "span_id": "S006",
+            "turn_id": "M02",
+            "speaker": "Meera",
+            "offset_start": 629,
+            "offset_end": 727,
+            "predicted_role": "DOCUMENT_STATUS",
+            "text": "I can explain how the finance folder is organised, but I have not checked the bank records myself."
+          },
+          {
+            "span_id": "S038",
+            "turn_id": "M10",
+            "speaker": "Meera",
+            "offset_start": 3216,
+            "offset_end": 3334,
+            "predicted_role": "DOCUMENT_STATUS",
+            "text": "We have not checked the supporting bank documents, and I do not know whether the certificate copy will arrive in time."
+          }
+        ],
+        "pending_actions": [
+          {
+            "span_id": "S017",
+            "turn_id": "M05",
+            "speaker": "Meera",
+            "offset_start": 1533,
+            "offset_end": 1645,
+            "predicted_role": "ACTION_ITEM",
+            "text": "I will collect the bank statement entries and any payment advice relating to this invoice and send them to Nisha",
+            "assignee": "Nisha",
+            "deadline": "not stated",
+            "status": "pending"
+          },
+          {
+            "span_id": "S019",
+            "turn_id": "M05",
+            "speaker": "Meera",
+            "offset_start": 1664,
+            "offset_end": 1727,
+            "predicted_role": "ACTION_ITEM",
+            "text": "If I cannot locate a payment reference, I will report that gap.",
+            "assignee": "not stated",
+            "deadline": "not stated",
+            "status": "pending"
+          },
+          {
+            "span_id": "S020",
+            "turn_id": "M05",
+            "speaker": "Meera",
+            "offset_start": 1728,
+            "offset_end": 1801,
+            "predicted_role": "ACTION_ITEM",
+            "text": "I will not replace a missing bank record with the date stated in a reply.",
+            "assignee": "not stated",
+            "deadline": "not stated",
+            "status": "pending"
+          },
+          {
+            "span_id": "S026",
+            "turn_id": "M07",
+            "speaker": "Nisha",
+            "offset_start": 2321,
+            "offset_end": 2357,
+            "predicted_role": "ACTION_ITEM",
+            "text": "Arjun, please prepare the short note",
+            "assignee": "Arjun",
+            "deadline": "not stated",
+            "status": "pending"
+          },
+          {
+            "span_id": "S028",
+            "turn_id": "M07",
+            "speaker": "Nisha",
+            "offset_start": 2376,
+            "offset_end": 2473,
+            "predicted_role": "ACTION_ITEM",
+            "text": "Link the statements about law to the passages you actually used and mark any unanswered question.",
+            "assignee": "not stated",
+            "deadline": "not stated",
+            "status": "pending"
+          },
+          {
+            "span_id": "S029",
+            "turn_id": "M08",
+            "speaker": "Arjun",
+            "offset_start": 2488,
+            "offset_end": 2509,
+            "predicted_role": "ACTION_ITEM",
+            "text": "I accept that action.",
+            "assignee": "not stated",
+            "deadline": "not stated",
+            "status": "pending"
+          },
+          {
+            "span_id": "S030",
+            "turn_id": "M08",
+            "speaker": "Arjun",
+            "offset_start": 2510,
+            "offset_end": 2590,
+            "predicted_role": "ACTION_ITEM",
+            "text": "I will keep the note short and include the source passages, not just case names.",
+            "assignee": "not stated",
+            "deadline": "not stated",
+            "status": "pending"
+          },
+          {
+            "span_id": "S031",
+            "turn_id": "M08",
+            "speaker": "Arjun",
+            "offset_start": 2591,
+            "offset_end": 2682,
+            "predicted_role": "ACTION_ITEM",
+            "text": "I will distinguish what a court says from allegations or examples quoted inside a judgment.",
+            "assignee": "not stated",
+            "deadline": "not stated",
+            "status": "pending"
+          },
+          {
+            "span_id": "S043",
+            "turn_id": "M12",
+            "speaker": "Arjun",
+            "offset_start": 3723,
+            "offset_end": 3827,
+            "predicted_role": "ACTION_ITEM",
+            "text": "I will update the comparison table and list the remaining evidence gaps after the bank material arrives.",
+            "assignee": "not stated",
+            "deadline": "not stated",
+            "status": "pending"
+          }
+        ],
+        "tentative_recommendations": [
+          {
+            "span_id": "S007",
+            "turn_id": "M02",
+            "speaker": "Meera",
+            "offset_start": 728,
+            "offset_end": 802,
+            "predicted_role": "RECOMMENDATION",
+            "text": "Please keep the petition's account separate from the respondent's account.",
+            "note": "Tentative suggestion only — not converted into an active action item."
+          },
+          {
+            "span_id": "S012",
+            "turn_id": "M03",
+            "speaker": "Arjun",
+            "offset_start": 1078,
+            "offset_end": 1190,
+            "predicted_role": "RECOMMENDATION",
+            "text": "I suggest keeping both files available so a person opening an older citation can still see the original wording.",
+            "note": "Tentative suggestion only — not converted into an active action item."
+          },
+          {
+            "span_id": "S015",
+            "turn_id": "M04",
+            "speaker": "Nisha",
+            "offset_start": 1359,
+            "offset_end": 1432,
+            "predicted_role": "RECOMMENDATION",
+            "text": "We will clearly label the two dates as statements in the relevant copies.",
+            "note": "Tentative suggestion only — not converted into an active action item."
+          },
+          {
+            "span_id": "S024",
+            "turn_id": "M06",
+            "speaker": "Arjun",
+            "offset_start": 2024,
+            "offset_end": 2140,
+            "predicted_role": "RECOMMENDATION",
+            "text": "We need research that addresses both possibilities, rather than searching only for material that favours the client.",
+            "note": "Tentative suggestion only — not converted into an active action item."
+          },
+          {
+            "span_id": "S033",
+            "turn_id": "M09",
+            "speaker": "Nisha",
+            "offset_start": 2810,
+            "offset_end": 2892,
+            "predicted_role": "RECOMMENDATION",
+            "text": "We also need someone to ask for a readable copy of the signed no-dues certificate.",
+            "note": "Tentative suggestion only — not converted into an active action item."
+          },
+          {
+            "span_id": "S036",
+            "turn_id": "M10",
+            "speaker": "Meera",
+            "offset_start": 3113,
+            "offset_end": 3152,
+            "predicted_role": "RECOMMENDATION",
+            "text": "Could we send a demand letter tomorrow?",
+            "note": "Tentative suggestion only — not converted into an active action item."
+          }
+        ],
+        "risks": [],
+        "open_questions": [],
+        "legal_references": [],
+        "legal_interpretations": [],
+        "scheduled_events": [],
+        "deadlines": [
+          {
+            "span_id": "S009",
+            "turn_id": "M03",
+            "speaker": "Arjun",
+            "offset_start": 899,
+            "offset_end": 952,
+            "predicted_role": "DEADLINE",
+            "text": "The original reply puts the payment on 28 March 2026."
+          },
+          {
+            "span_id": "S010",
+            "turn_id": "M03",
+            "speaker": "Arjun",
+            "offset_start": 953,
+            "offset_end": 998,
+            "predicted_role": "DEADLINE",
+            "text": "The corrected reply puts it on 30 March 2026."
+          },
+          {
+            "span_id": "S018",
+            "turn_id": "M05",
+            "speaker": "Meera",
+            "offset_start": 1646,
+            "offset_end": 1663,
+            "predicted_role": "DEADLINE",
+            "text": "by 10 April 2026."
+          },
+          {
+            "span_id": "S027",
+            "turn_id": "M07",
+            "speaker": "Nisha",
+            "offset_start": 2358,
+            "offset_end": 2375,
+            "predicted_role": "DEADLINE",
+            "text": "by 11 April 2026."
+          }
+        ]
+      }
+    },
+    "sample_errors": [
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S003",
+        "turn_id": "M01",
+        "speaker": "Nisha",
+        "offset_start": 407,
+        "offset_end": 511,
+        "text": "The petition says that only INR 80,000 was received, while the original reply says INR 480,000 was paid.",
+        "gold_label": "FACT",
+        "initial_pred": "SCHEDULED_EVENT",
+        "finetuned_pred": "DOCUMENT_STATUS",
+        "correct_finetuned": false
+      },
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S004",
+        "turn_id": "M01",
+        "speaker": "Nisha",
+        "offset_start": 512,
+        "offset_end": 580,
+        "text": "Neither document includes a court finding resolving that difference.",
+        "gold_label": "DOCUMENT_STATUS",
+        "initial_pred": "DEADLINE",
+        "finetuned_pred": "OTHER",
+        "correct_finetuned": false
+      },
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S005",
+        "turn_id": "M02",
+        "speaker": "Meera",
+        "offset_start": 595,
+        "offset_end": 628,
+        "text": "The invoice total is INR 480,000.",
+        "gold_label": "FACT",
+        "initial_pred": "OPEN_QUESTION",
+        "finetuned_pred": "OTHER",
+        "correct_finetuned": false
+      },
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S009",
+        "turn_id": "M03",
+        "speaker": "Arjun",
+        "offset_start": 899,
+        "offset_end": 952,
+        "text": "The original reply puts the payment on 28 March 2026.",
+        "gold_label": "FACT",
+        "initial_pred": "SCHEDULED_EVENT",
+        "finetuned_pred": "DEADLINE",
+        "correct_finetuned": false
+      },
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S010",
+        "turn_id": "M03",
+        "speaker": "Arjun",
+        "offset_start": 953,
+        "offset_end": 998,
+        "text": "The corrected reply puts it on 30 March 2026.",
+        "gold_label": "FACT",
+        "initial_pred": "RISK",
+        "finetuned_pred": "DEADLINE",
+        "correct_finetuned": false
+      },
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S011",
+        "turn_id": "M03",
+        "speaker": "Arjun",
+        "offset_start": 999,
+        "offset_end": 1077,
+        "text": "Those are different copies of one response, not two independent confirmations.",
+        "gold_label": "DOCUMENT_STATUS",
+        "initial_pred": "DEADLINE",
+        "finetuned_pred": "OTHER",
+        "correct_finetuned": false
+      },
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S015",
+        "turn_id": "M04",
+        "speaker": "Nisha",
+        "offset_start": 1359,
+        "offset_end": 1432,
+        "text": "We will clearly label the two dates as statements in the relevant copies.",
+        "gold_label": "ACTION_ITEM",
+        "initial_pred": "DOCUMENT_STATUS",
+        "finetuned_pred": "RECOMMENDATION",
+        "correct_finetuned": false
+      },
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S016",
+        "turn_id": "M04",
+        "speaker": "Nisha",
+        "offset_start": 1433,
+        "offset_end": 1518,
+        "text": "Selecting the correction does not prove that a bank transfer occurred on either date.",
+        "gold_label": "FACT",
+        "initial_pred": "DOCUMENT_STATUS",
+        "finetuned_pred": "OTHER",
+        "correct_finetuned": false
+      },
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S021",
+        "turn_id": "M06",
+        "speaker": "Arjun",
+        "offset_start": 1816,
+        "offset_end": 1865,
+        "text": "The petition also mentions a no-dues certificate.",
+        "gold_label": "FACT",
+        "initial_pred": "LEGAL_REFERENCE",
+        "finetuned_pred": "OTHER",
+        "correct_finetuned": false
+      },
+      {
+        "meeting_id": "matter-a-meeting",
+        "span_id": "S023",
+        "turn_id": "M06",
+        "speaker": "Arjun",
+        "offset_start": 1940,
+        "offset_end": 2023,
+        "text": "The petition says it was signed under pressure, while the reply calls it voluntary.",
+        "gold_label": "FACT",
+        "initial_pred": "RISK",
+        "finetuned_pred": "DECISION",
+        "correct_finetuned": false
+      }
+    ]
+  }
+}

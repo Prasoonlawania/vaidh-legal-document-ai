@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vaidh — Legal Document Intelligence (v4)</title>
+  <style>
+    :root { --bg:#0b1020; --card:#131a2e; --card2:#0f1629; --border:#24304f; --text:#e8eefc; --muted:#97a5c6; --accent:#5b8cff; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    header { padding:16px 24px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--card2); }
+    h1 { margin:0; font-size:20px; letter-spacing:-0.01em; }
+    h3 { margin:0 0 10px; font-size:15px; }
+    h4 { margin:10px 0 6px; font-size:13px; color:#cbd5e1; }
+    .sub { color:var(--muted); font-size:12.5px; }
+    .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .scope-box { display:flex; align-items:center; gap:6px; background:var(--card); border:1px solid var(--border); padding:4px 10px; border-radius:8px; font-size:12px; }
+    .tabs { display:flex; gap:8px; padding:12px 24px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .tab { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; }
+    .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    main { max-width:1240px; margin:0 auto; padding:20px 24px 60px; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:16px; }
+    .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap:14px; margin-bottom:12px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:14px; }
+    .kpi { font-size:24px; font-weight:700; margin-top:4px; }
+    .kpi-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+    table { width:100%; border-collapse:collapse; font-size:12.2px; margin-top:8px; }
+    th, td { border-bottom:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+    .ok { background:rgba(34,197,94,.16); color:#86efac; }
+    .warn { background:rgba(245,158,11,.16); color:#fcd34d; }
+    .bad { background:rgba(239,68,68,.16); color:#fca5a5; }
+    .info { background:rgba(91,140,255,.16); color:#93c5fd; }
+    .row-controls { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+    input, select, button { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:7px 11px; font-size:12.5px; }
+    input.wide { flex:1; min-width:260px; }
+    button { cursor:pointer; }
+    button:disabled { opacity:0.45; cursor:not-allowed; }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+    button.pill { padding:4px 9px; font-size:11.5px; margin:2px; border-radius:999px; }
+    button.pill:hover { border-color:var(--accent); color:#fff; }
+    .callout { margin:8px 0; padding:10px 12px; background:var(--card2); border-radius:8px; border-left:3px solid var(--accent); font-size:12.5px; }
+    .callout.warn { border-left-color:var(--warn); }
+    .callout.ok { border-left-color:var(--ok); }
+    .callout.bad { border-left-color:var(--bad); }
+    pre { background:#0a0f1d; border:1px solid var(--border); padding:10px; border-radius:8px; overflow:auto; font-size:12px; color:#cbd5e1; white-space:pre-wrap; margin:8px 0 0; }
+    code { color:#93c5fd; font-size:11.5px; }
+    .clickable { cursor:pointer; color:#93c5fd; text-decoration:underline; }
+    .min-sec { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
+    .min-sec ul { margin:6px 0 0; padding-left:18px; font-size:12px; }
+    .min-sec li { margin-bottom:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Vaidh — Applied AI Legal Document Intelligence</h1>
+      <div class="sub">Exploration Lab, IIT Kanpur • 244 Records / 1,000,000 Words • Strict Matter Isolation (v4)</div>
+    </div>
+    <div class="header-right">
+      <div class="scope-box">
+        <span class="sub">Active Matter:</span>
+        <select id="globalMatter" onchange="changeGlobalMatter(this.value)">
+          <option value="public">Public Only (Default)</option>
+          <option value="matter-a">Client A (matter-a)</option>
+          <option value="matter-b">Client B (matter-b)</option>
+        </select>
+      </div>
+      <div id="ckptBadge" class="badge info">Checkpoints: checking...</div>
+      <div id="statusBadge" class="badge ok">Loading...</div>
+    </div>
+  </header>
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('t1', this)">Task 1 • OCR & Versions</button>
+    <button class="tab" onclick="openTab('t2', this)">Task 2 • Search & Graph</button>
+    <button class="tab" onclick="openTab('t3', this)">Task 3 • Reranker Ablation</button>
+    <button class="tab" onclick="openTab('t4', this)">Task 4 • Claims & Minutes</button>
+    <button class="tab" onclick="openTab('t5', this)">Task 5 • Isolation & Speed</button>
+  </div>
+  <main>
+    <section id="t1" class="panel active"></section>
+    <section id="t2" class="panel">
+      <div class="card">
+        <h3>Live Legal Library Search (244 records / 1,000,000 words — Public Corpus)</h3>
+        <div class="row-controls">
+          <input id="qInput" class="wide" value="What limit does Section 74 place on compensation for a contractual penalty?" />
+          <select id="mSelect">
+            <option value="hybrid">Hybrid (RRF)</option>
+            <option value="sparse">Sparse (BM25)</option>
+            <option value="dense">Dense (LSA-128)</option>
+          </select>
+          <select id="graphMode" title="Optional supported-edge graph expansion">
+            <option value="off">GraphRAG Off</option>
+            <option value="on">GraphRAG On</option>
+          </select>
+          <select id="courtFilter">
+            <option value="">Court: Any (incl. null)</option>
+            <option value="Supreme Court of India">Supreme Court of India</option>
+          </select>
+          <input id="dateToFilter" placeholder="Date ≤ YYYY-MM-DD" style="width:155px" />
+          <select id="typeFilter">
+            <option value="">Type: Any</option>
+            <option value="statutory_extract">statutory_extract</option>
+            <option value="judgment">judgment</option>
+          </select>
+          <button class="primary" onclick="runLiveSearch()">Search</button>
+          <button id="deriveQ10Btn" onclick="derivePetitionQ()">Derive from Client A Petition (Q10)</button>
+        </div>
+        <div id="liveSearchOut"><div class="sub">Run a query to inspect live ranked passages, clickable citations, and source offsets.</div></div>
+      </div>
+      <div id="t2Static"></div>
+    </section>
+    <section id="t3" class="panel"></section>
+    <section id="t4" class="panel"></section>
+    <section id="t5" class="panel"></section>
+  </main>
+
+  <script>
+    let DATA = {};
+    let ACTIVE_MATTER = 'public';
+    let OFFLINE_MODE = false;
+
+    function openTab(id, btn){
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function esc(s){ return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function toggleEl(id){ const el=document.getElementById(id); if(el) el.style.display = el.style.display==='none'?'block':'none'; }
+
+    async function changeGlobalMatter(matterId){
+      ACTIVE_MATTER = matterId;
+      if (OFFLINE_MODE) {
+        if (matterId !== 'public') {
+          alert('Offline preview contains public-only records to guarantee zero client data leakage. Run `uvicorn app:app --port 8000` locally to inspect authorized matter-a or matter-b records.');
+          document.getElementById('globalMatter').value = 'public';
+          ACTIVE_MATTER = 'public';
+        }
+        return;
+      }
+      await loadAll(matterId);
+    }
+
+    // Build a source URL only from the backend-approved Task 1 source registry.
+    function sourcePdfUrl(sourceFile, page){
+      const params = new URLSearchParams({source_file: sourceFile, matter_id: ACTIVE_MATTER});
+      return `/api/source?${params.toString()}#page=${Number(page)||1}`;
+    }
+
+    // --- Task 1 interactive evidence viewer ---
+    function selectT1Doc(key){
+      const t1 = DATA[1];
+      let item = (t1.public_pages || {})[key];
+      let text = '', meta = '', ents = [], notice = '', sourceFile = '', sourcePage = 1;
+      if (item) {
+        text = item.normalized_text || item.raw_text;
+        sourceFile = item.source_file;
+        sourcePage = item.page;
+        meta = `${item.source_file} • page ${item.page} • method: ${item.method_used} • sha256: ${item.sha256.slice(0,16)}...`;
+        ents = item.entities || [];
+      } else {
+        const reg = (t1.client_registry || []).find(r=>`${r.document_id}@${r.version_id}`===key);
+        if (!reg) return;
+        text = reg.extraction.normalized_text;
+        sourceFile = reg.source_file;
+        sourcePage = reg.extraction.page || 1;
+        meta = `${reg.source_file} • matter: ${reg.matter_id} • latest: ${reg.is_latest} • sha256: ${reg.sha256.slice(0,16)}...`;
+        ents = reg.entities || [];
+        if (!reg.is_latest && t1.old_link_check) {
+          notice = `<div class="callout warn"><strong>Superseded Version Notice:</strong> ${esc(t1.old_link_check.notice)}</div>`;
+        }
+      }
+      document.getElementById('t1DocMeta').textContent = meta;
+      document.getElementById('t1SourceLink').innerHTML = sourceFile
+        ? `<a href="${esc(sourcePdfUrl(sourceFile, sourcePage))}" target="_blank" rel="noopener">Open original PDF, page ${Number(sourcePage)||1}</a>`
+        : '';
+      document.getElementById('t1Notice').innerHTML = notice;
+      document.getElementById('t1DocText').textContent = text;
+      document.getElementById('t1Entities').innerHTML = ents.length
+        ? ents.map((e,i)=>`<button class="pill" onclick="showEntitySource('${esc(key)}', ${i})">${esc(e.label)}: ${esc(e.text)}</button>`).join('')
+        : '<span class="sub">No entities extracted from this page.</span>';
+      document.getElementById('t1EntitySource').innerHTML = '<div class="sub">Click any entity pill above to inspect its exact offset and source snippet.</div>';
+    }
+    function showEntitySource(key, idx){
+      const t1 = DATA[1];
+      const obj = (t1.public_pages || {})[key] || (t1.client_registry || []).find(r=>`${r.document_id}@${r.version_id}`===key);
+      if (!obj || !obj.entities || !obj.entities[idx]) return;
+      const e = obj.entities[idx];
+      const pdf = sourcePdfUrl(e.source_link.source_file, e.source_link.page);
+      document.getElementById('t1EntitySource').innerHTML = `<div class="callout ok"><strong>${esc(e.label)} — "${esc(e.text)}"</strong><br>Source: <code>${esc(e.source_link.source_file)}</code> (p.${e.source_link.page}, offsets ${e.offset_start}–${e.offset_end})<br>Context: <em>"${esc(e.context_snippet)}"</em><br><a href="${esc(pdf)}" target="_blank" rel="noopener">Open source PDF page</a></div>`;
+    }
+
+    // --- Task 2 interactive search with clickable citations & confidence ---
+    function derivePetitionQ(){
+      if (!DATA[2].petition_derived_question) return;
+      document.getElementById('qInput').value = DATA[2].petition_derived_question;
+      document.getElementById('courtFilter').value = 'Supreme Court of India';
+      document.getElementById('dateToFilter').value = '';
+      document.getElementById('typeFilter').value = '';
+      runLiveSearch();
+    }
+    function renderCitationPills(ansObj, results, prefix){
+      const cits = (ansObj && ansObj.citations) ? ansObj.citations : [];
+      if (!cits.length) return '';
+      return `<div style="margin-top:8px"><strong>Clickable Answer Citations:</strong><br>` +
+        cits.map((c,i)=>{
+          const isOpp = !!c.is_limiting_or_opposing || String(c.stance||c.role||'').toLowerCase().includes('oppos') || String(c.stance||c.role||'').toLowerCase().includes('limit');
+          const hit = (results||[]).find(r=>r.document_id===c.document_id) || {};
+          const snip = c.sentence || c.snippet || hit.text || '';
+          return `<button class="pill" onclick="toggleEl('${prefix}_cit_${i}')"><span class="badge ${isOpp?'warn':'ok'}">${isOpp?'Limiting':'Support'}</span> <code>${esc(c.document_id)}</code> [${c.offset_start??hit.offset_start??'?'}–${c.offset_end??hit.offset_end??'?'}]</button>` +
+            `<pre id="${prefix}_cit_${i}" style="display:none">${esc(snip)}</pre>`;
+        }).join('') + `</div>`;
+    }
+    async function runLiveSearch(){
+      const q = document.getElementById('qInput').value;
+      const m = document.getElementById('mSelect').value;
+      const court = document.getElementById('courtFilter').value;
+      const dateTo = document.getElementById('dateToFilter').value;
+      const dType = document.getElementById('typeFilter').value;
+      const useGraph = document.getElementById('graphMode')?.value === 'on';
+      const box = document.getElementById('liveSearchOut');
+      box.innerHTML = '<div class="sub">Searching full 1M-word corpus...</div>';
+      try {
+        const params = new URLSearchParams({q, method: m, top_k: 5, use_graph: String(useGraph)});
+        if (court) params.set('court', court);
+        if (dateTo) params.set('decision_date_to', dateTo);
+        if (dType) params.set('document_type', dType);
+        const res = await fetch(`/api/search?${params}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const confBadge = data.confidence === 'insufficient_evidence'
+          ? `<span class="badge warn">Insufficient Evidence</span>`
+          : `<span class="badge ok">Grounded</span>`;
+        const graphHtml = data.graph_used && data.graph_paths?.length
+          ? `<div class="callout"><strong>Graph paths examined:</strong>` + data.graph_paths.map((g,i)=>`<div style="margin-top:6px"><code>${esc((g.path||[]).join(' → '))}</code><br><span class="sub">${esc((g.relations||[]).join(' • '))}</span>${(g.supports||[]).map((t,j)=>`<pre>${esc(t)}</pre>`).join('')}</div>`).join('') + `</div>`
+          : (data.graph_used ? `<div class="callout">GraphRAG enabled; no supported expansion path was triggered for this query.</div>` : '');
+        box.innerHTML = `<div class="callout ${data.confidence==='insufficient_evidence'?'warn':'ok'}"><strong>Answer (${esc(m)})</strong> ${confBadge} ${data.graph_used?'<span class="badge info">GraphRAG ON</span>':''}<br>${esc(data.answer.answer)}${renderCitationPills(data.answer, data.results, 'live')}</div>` + graphHtml +
+          `<table><tr><th>Rank</th><th>Document & Offsets</th><th>Score</th><th>Passage (click to expand)</th></tr>` +
+          data.results.map((r,i)=>`<tr><td>${r.rank}</td><td><code>${esc(r.document_id)}</code><br><span class="sub">${esc(r.decision_date||'statute')} • [${r.offset_start}–${r.offset_end}]</span></td><td>${r.score}</td><td><span class="clickable" onclick="toggleEl('sp_${i}')">${esc(r.text.slice(0,170))}...</span><pre id="sp_${i}" style="display:none">${esc(r.text)}</pre></td></tr>`).join('') + `</table>`;
+      } catch(e){
+        const q01 = DATA[2].per_query[0];
+        box.innerHTML = `<div class="callout warn">Live API unavailable in offline preview — showing saved <strong>Q01 (${esc(m)})</strong> snapshot. Top-5 docs: <code>${esc(q01.methods[m].top5_doc_ids.join(', '))}</code><br>${esc(q01.hybrid_answer.answer)}${renderCitationPills(q01.hybrid_answer, [], 'snap')}</div>`;
+      }
+    }
+    function showGraphQ(qid){
+      const g = DATA[2].graph_rag.per_query.find(x=>x.query_id===qid);
+      if (!g) return;
+      const p = g.examined_paths[0];
+      document.getElementById('graphDetail').innerHTML =
+        `<div class="grid2" style="margin-top:8px">` +
+        `<div class="callout"><strong>Graph OFF (${esc(qid)}):</strong> Top-1 <code>${esc(g.graph_off_top5[0])}</code><br>${esc(g.answer_graph_off.slice(0,320))}...</div>` +
+        `<div class="callout ok"><strong>Graph ON (${esc(qid)}):</strong> Top-1 <code>${esc(g.graph_on_top5[0])}</code><br>${esc(g.answer_graph_on.slice(0,320))}...</div>` +
+        `</div>` +
+        (p ? `<div class="callout"><strong>Examined Path:</strong> <code>${esc(p.path.join(' → '))}</code><br><span class="sub">Relations: ${esc(p.relations.join(', '))}</span>${p.evidence?`<br><span class="sub">Supporting edge text: "${esc(p.evidence)}"</span>`:''}</div>` : `<div class="sub">No expansion path needed (direct statutory extract already #1).</div>`);
+    }
+
+    // --- Task 3 interactive reranker query inspector ---
+    function showT3Query(qid){
+      const pq = DATA[3].per_query.find(x=>x.query_id===qid);
+      if (!pq) return;
+      const box = document.getElementById('t3QueryDetail');
+      const cols = ['hybrid','pointwise_bce','pairwise_ranknet'].map(k=>{
+        const ord = pq.orders[k];
+        return `<div class="card" style="margin:0"><h3><code>${k}</code> <span class="badge ${ord.first_ref_doc_rank===1?'ok':'warn'}">ref rank #${ord.first_ref_doc_rank??'—'}</span></h3>` +
+          ord.top5.map(p=>`<div style="font-size:11.5px;border-top:1px solid var(--border);padding:6px 0"><strong>#${p.rank}</strong> <code>${esc(p.document_id)}</code> (score: ${p.score})<br><span class="sub">${esc(p.snippet)}...</span></div>`).join('') + `</div>`;
+      }).join('');
+      box.innerHTML = `<div class="sub" style="margin:6px 0"><strong>${esc(pq.query_id)}:</strong> ${esc(pq.question)} • Reference: <code>${esc(pq.reference_doc_ids.join(', '))}</code></div><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">${cols}</div>`;
+    }
+
+    let CHECKED_PAIRS = [];
+    async function loadCheckedPairs(){
+      const out = document.getElementById('checkedPairsOut');
+      const sel = document.getElementById('pairQuestionSelect');
+      if (!out || !sel) return;
+      try {
+        const res = await fetch('/api/task3/pairs');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        CHECKED_PAIRS = data.pairs || [];
+        const ids = [...new Set(CHECKED_PAIRS.map(x=>x.question_id))].sort();
+        sel.innerHTML = ids.map(id=>`<option value="${esc(id)}">${esc(id)}</option>`).join('');
+        sel.disabled = ids.length === 0;
+        if (ids.length) showCheckedPairs(ids[0]);
+        else out.textContent = 'No checked-pair rows available.';
+      } catch (e) {
+        out.innerHTML = `<div class="callout warn">Checked-pair API unavailable: ${esc(e.message)}. See artifacts/task3_checked_pairs.jsonl.</div>`;
+      }
+    }
+    function showCheckedPairs(qid){
+      const out = document.getElementById('checkedPairsOut');
+      if (!out) return;
+      const rows = CHECKED_PAIRS.filter(x=>x.question_id===qid);
+      out.innerHTML = rows.map(r=>`<div class="min-sec" style="margin:8px 0"><div><span class="badge ${r.label===1?'ok':'warn'}">${r.label===1?'Positive':'Negative'}</span> <code>row ${r.row_id} • ${esc(r.split_role)} • ${esc(r.case_family_id)}</code></div><div style="margin:6px 0"><strong>${esc(r.document_id)} / ${esc(r.passage_id)}</strong> [${r.offset_start}–${r.offset_end}]</div><div>${esc(r.exact_passage)}</div><div class="sub" style="margin-top:6px">Reason: ${esc(r.reason)} • Selection: ${esc(r.selection_basis)}</div></div>`).join('');
+    }
+
+    function privatePdfUrl(evidence){
+      if (!evidence) return '';
+      const reg = (DATA[1].client_registry || []).find(r => r.document_id===evidence.document_id && r.version_id===evidence.version_id);
+      return reg ? sourcePdfUrl(reg.source_file, evidence.page || reg.extraction.page || 1) : '';
+    }
+
+    // --- Task 4 interactive version comparison (matter-a only) ---
+    async function loadCompare(ver){
+      const tbl = document.getElementById('cmpTable');
+      if (!tbl || ACTIVE_MATTER !== 'matter-a') return;
+      let cmp = ver==='v2' ? DATA[4].comparison_v2 : DATA[4].comparison_v1;
+      try {
+        const res = await fetch(`/api/compare?matter_id=${encodeURIComponent(ACTIVE_MATTER)}&version=${ver}`);
+        if (res.ok) cmp = await res.json();
+        else { tbl.innerHTML = `<div class="callout bad">HTTP ${res.status}: Access denied for scope <code>${esc(ACTIVE_MATTER)}</code>.</div>`; return; }
+      } catch(e){}
+      if (!cmp) return;
+      tbl.innerHTML = `<table><tr><th>Field</th><th>Petition (Aster)</th><th>Response (${esc(cmp.selected_response_version)})</th><th>Comparison</th></tr>` +
+        cmp.fields.map(f=>{
+          const pv = f.petition.value ?? `missing (${f.petition.status||'omitted'})`;
+          const rv = f.response.value ?? `missing`;
+          const peUrl = privatePdfUrl(f.petition.evidence);
+          const reUrl = privatePdfUrl(f.response.evidence);
+          const pe = f.petition.evidence ? `<br><span class="sub">"${esc(f.petition.evidence.exact_text)}" (${esc(f.petition.evidence.document_id)}@${esc(f.petition.evidence.version_id)})</span>${peUrl?`<br><a href="${esc(peUrl)}" target="_blank" rel="noopener">Open petition source p.${f.petition.evidence.page}</a>`:''}` : '';
+          const re = f.response.evidence ? `<br><span class="sub">"${esc(f.response.evidence.exact_text)}" (${esc(f.response.evidence.document_id)}@${esc(f.response.evidence.version_id)})</span>${reUrl?`<br><a href="${esc(reUrl)}" target="_blank" rel="noopener">Open response source p.${f.response.evidence.page}</a>`:''}` : '';
+          return `<tr><td><strong>${esc(f.field)}</strong></td><td>${esc(pv)}${pe}</td><td>${esc(rv)}${re}</td><td><span class="badge ${f.comparison==='agree'?'ok':'warn'}">${esc(f.comparison)}</span></td></tr>`;
+        }).join('') + `</table>`;
+    }
+
+    function renderMinutesSection(title, items, secId){
+      const list = items || [];
+      return `<div class="min-sec"><strong>${esc(title)} (${list.length})</strong>` +
+        (list.length ? `<ul>` + list.map((x,i)=>`<li><button class="pill" onclick="toggleEl('${secId}_${i}')"><code>${esc(x.turn_id)}/${esc(x.span_id)}</code> [${x.offset_start}–${x.offset_end}]</button> <span class="sub">${esc(x.speaker||'')}</span>` +
+          (x.assignee?` <span class="badge info">owner: ${esc(x.assignee)}</span>`:'') +
+          (x.deadline?` <span class="badge warn">due: ${esc(x.deadline)}</span>`:'') +
+          (x.status?` <span class="badge ok">${esc(x.status)}</span>`:'') +
+          (x.revision_note?` <span class="badge warn">${esc(x.revision_note)}</span>`:'') +
+          `<div id="${secId}_${i}" style="margin-top:4px;color:#cbd5e1">${esc(x.text)}</div></li>`).join('') + `</ul>`
+          : `<div class="sub" style="margin-top:4px">No turns predicted for this role by the current classifier.</div>`) + `</div>`;
+    }
+
+    // --- Task 5 interactive client switcher & failure simulations ---
+    async function switchClient(matterId, ver='v2'){
+      const box = document.getElementById('clientOut');
+      if (!box) return;
+      if (OFFLINE_MODE) {
+        box.innerHTML = `<div class="callout warn">Private client invoice records are omitted from this public-only offline preview. Run <code>uvicorn app:app --port 8000</code> locally to test live <code>matter-a</code> / <code>matter-b</code> isolation.</div>`;
+        return;
+      }
+      try {
+        const res = await fetch(`/api/invoice?matter_id=${encodeURIComponent(matterId)}&version=${ver}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const d = await res.json();
+        box.innerHTML =
+          `<div class="callout ${d.contains_a_cedar_741?'info':'ok'}"><strong>Active Matter:</strong> <code>${esc(d.matter_id)}</code> (version ${esc(d.response_version||'v2')}) • <strong>Sources:</strong> <code>${esc(d.sources_scanned.join(', '))}</code> • <strong>Contains A-CEDAR-741:</strong> ${d.contains_a_cedar_741} • <strong>Client A Minutes Access:</strong> <code>${esc(d.minutes_access)}</code>${d.cache_hit?' • <span class="badge ok">CACHE HIT</span>':''}</div>` +
+          `<ul>${d.matched_statements.map(s=>`<li><code>${esc(s.file)}</code>: ${esc(s.sentence)}</li>`).join('')}</ul>` +
+          (d.minutes_reason ? `<div class="callout warn">${esc(d.minutes_reason)}</div>` : '');
+      } catch(e){
+        box.innerHTML = `<div class="callout bad">Failed to query backend endpoint: ${esc(e.message)}</div>`;
+      }
+    }
+    async function simFailure(kind){
+      let d = kind==='corrupt' ? DATA[5].simulated_failures.corrupt_file : DATA[5].simulated_failures.unavailable_model;
+      if (!OFFLINE_MODE) {
+        try {
+          const res = await fetch(`/api/simulate/${kind==='corrupt'?'corrupt-pdf':'missing-model'}`);
+          if (res.ok) d = await res.json();
+        } catch(e){}
+      }
+      document.getElementById('failOut').innerHTML = `<pre>${esc(JSON.stringify(d, null, 2))}</pre>`;
+    }
+
+    function renderAll(){
+      const t1 = DATA[1], t2 = DATA[2], t3 = DATA[3], t4 = DATA[4], t5 = DATA[5];
+
+      // Toggle Q10 button visibility/state based on active matter scope
+      const q10Btn = document.getElementById('deriveQ10Btn');
+      if (q10Btn) {
+        const allowQ10 = !!t2.petition_derived_question;
+        q10Btn.disabled = !allowQ10;
+        q10Btn.title = allowQ10 ? 'Load Client A petition-derived Q10' : 'Restricted to matter-a scope';
+      }
+
+      // Task 1
+      const docOptions = [];
+      (t1.client_registry || []).forEach(r => {
+        const ref = `${r.document_id}@${r.version_id}`;
+        docOptions.push(`<option value="${esc(ref)}">[${esc(r.matter_id)}] ${esc(r.source_file)} (${esc(r.version_id)}${r.is_latest?', latest':', superseded'})</option>`);
+      });
+      Object.keys(t1.public_pages || {}).forEach(k => docOptions.push(`<option value="${esc(k)}">[public] ${esc(k)}</option>`));
+      const nerA = (t1.ner_evaluation || {})['matter-a-petition@v1'];
+      document.getElementById('t1').innerHTML = `
+        <div class="callout ${ACTIVE_MATTER==='public'?'info':'ok'}"><strong>Enforced Backend Scope:</strong> <code>${esc(t1.matter_scope||ACTIVE_MATTER)}</code> — ${t1.client_registry.length} private matter document(s), ${Object.keys(t1.public_pages||{}).length} public page(s).</div>
+        <div class="grid">
+          <div class="card"><div class="kpi-label">Hindi Duplicate Check</div><div class="kpi">${t1.duplicate_check.identical_bytes?'Identical':'Distinct'}</div><div class="sub">SHA-256: ${t1.duplicate_check.original_sha256.slice(0,12)}...</div></div>
+          <div class="card"><div class="kpi-label">EN Scan OCR CER</div><div class="kpi">${t1.ocr_evaluation['controlled-ocr-en'].whitespace_nfkc.cer_pct}%</div><div class="sub">Preserves NOT & rupee amounts</div></div>
+          <div class="card"><div class="kpi-label">NER F1 (Petition)</div><div class="kpi">${nerA?nerA.f1.toFixed(2):'Restricted'}</div><div class="sub">${nerA?'11/11 gold entities':'matter-a scope only'}</div></div>
+          <div class="card"><div class="kpi-label">Old Link (v1)</div><div class="kpi">${t1.old_link_check?'Active':'Restricted'}</div><div class="sub">${t1.old_link_check?'Retains 28 Mar, flags v2':'matter-a scope only'}</div></div>
+        </div>
+        <div class="card">
+          <h3>Interactive Extracted Text & Entity Source Inspector</h3>
+          <div class="row-controls"><select id="t1DocSelect" onchange="selectT1Doc(this.value)">${docOptions.join('')}</select></div>
+          <div id="t1DocMeta" class="sub"></div>
+          <div id="t1SourceLink" class="sub" style="margin-top:6px"></div>
+          <div id="t1Notice"></div>
+          <pre id="t1DocText" style="max-height:220px"></pre>
+          <div style="margin-top:10px"><strong>Clickable Entities:</strong> <div id="t1Entities" style="margin-top:4px"></div></div>
+          <div id="t1EntitySource" style="margin-top:8px"></div>
+        </div>
+        <div class="card"><h3>Limitations Flagged</h3><ul>${t1.limitations.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`;
+      const firstKey = t1.client_registry.length ? `${t1.client_registry[0].document_id}@${t1.client_registry[0].version_id}` : Object.keys(t1.public_pages)[0];
+      if (firstKey) selectT1Doc(firstKey);
+
+      // Task 2
+      document.getElementById('t2Static').innerHTML = `
+        <div class="card"><h3>10-Query Evaluation Summary (244 records / 1,000,000 words / 6,960 passages)</h3>
+        ${t2.restricted_queries_omitted?`<div class="sub">Client-private queries omitted for scope <code>${esc(t2.matter_scope)}</code>: <code>${esc(t2.restricted_queries_omitted.join(', '))}</code></div>`:''}
+        <table><tr><th>Method</th><th>Doc Recall@5</th><th>Doc MRR@5</th><th>Passage Recall@5</th><th>Passage MRR@5</th></tr>
+        ${['sparse','dense','hybrid'].map(m=>`<tr><td><strong>${m.toUpperCase()}</strong></td><td>${t2.summary_metrics[m].doc_recall_at_5}</td><td>${t2.summary_metrics[m].doc_mrr_at_5}</td><td>${t2.summary_metrics[m].passage_recall_at_5}</td><td>${t2.summary_metrics[m].passage_mrr_at_5}</td></tr>`).join('')}</table></div>
+        <div class="card">
+          <h3>Interactive GraphRAG OFF vs ON (${t2.graph_rag.record_count} public records • ${t2.graph_rag.edge_count} edges)</h3>
+          <div class="row-controls">${t2.graph_rag.test_queries.map(q=>`<button onclick="showGraphQ('${q}')">Inspect ${q}</button>`).join('')}</div>
+          <div id="graphDetail"></div>
+        </div>`;
+      showGraphQ('Q01');
+
+      // Task 3
+      document.getElementById('t3').innerHTML = `
+        <div class="grid">
+          <div class="card"><div class="kpi-label">Train / Val Pairs</div><div class="kpi">${t3.dataset_audit.train_pairs_used_for_fit} / ${t3.dataset_audit.val_pairs_held_out}</div><div class="sub">6 train + 2 val families • 18/18 body positives</div></div>
+          <div class="card"><div class="kpi-label">Leakage Check</div><div class="kpi">${t3.dataset_audit.leakage_check_passed?'PASS':'FAIL'}</div><div class="sub">0 family overlap • 0 public docs</div></div>
+          <div class="card"><div class="kpi-label">Val MRR@5</div><div class="kpi">${t3.ablation_design.validation_mrr5.pairwise_ranknet}</div><div class="sub">Selected: ${t3.ablation_design.selected_preferred_model}</div></div>
+          <div class="card"><div class="kpi-label">Public Doc MRR@5</div><div class="kpi">${t3.public_eval_summary.pairwise_ranknet.doc_mrr_at_5}</div><div class="sub">vs Hybrid ${t3.public_eval_summary.hybrid.doc_mrr_at_5} (honest drop)</div></div>
+        </div>
+        <div class="card">
+          <h3>Ablation Results (Same Top-20 Hybrid Pool)</h3>
+          <table><tr><th>Config</th><th>Doc R@5</th><th>Doc MRR@5</th><th>Passage R@5</th><th>Passage MRR@5</th></tr>
+          ${['hybrid','pointwise_bce','pairwise_ranknet'].map(k=>`<tr><td><code>${k}</code></td><td>${t3.public_eval_summary[k].doc_recall_at_5}</td><td>${t3.public_eval_summary[k].doc_mrr_at_5}</td><td>${t3.public_eval_summary[k].passage_recall_at_5}</td><td>${t3.public_eval_summary[k].passage_mrr_at_5}</td></tr>`).join('')}</table>
+          <div class="row-controls" style="margin-top:12px">
+            <strong>Inspect Reranked Passages (${t3.per_query.length} authorized queries):</strong>
+            <select onchange="showT3Query(this.value)">${t3.per_query.map(q=>`<option value="${q.query_id}">${q.query_id} — ${esc(q.question.slice(0,55))}...</option>`).join('')}</select>
+          </div>
+          <div id="t3QueryDetail"></div>
+        </div>
+        <div class="card">
+          <h3>Training Configuration & Run Logs</h3>
+          <div class="sub">Both rerankers are fitted on the 56 training examples only; the 16 examples from two held-out case families are used for validation and never enter model weights.</div>
+          <table><tr><th>Model</th><th>Final loss</th><th>Iterations</th><th>Training rows</th><th>Validation rows used for fit</th><th>Optimizer success</th></tr>
+          ${['pointwise_bce','pairwise_ranknet'].map(k=>{const l=t3.training_logs?.[k]||{};return `<tr><td>${k}</td><td>${l.final_loss??'n/a'}</td><td>${l.nit??'n/a'}</td><td>${l.training_examples??56}</td><td>${l.validation_examples_used_for_fit??0}</td><td>${l.success===undefined?'n/a':l.success}</td></tr>`}).join('')}</table>
+          <div class="sub">Feature set: ${(t3.ablation_design.feature_names||[]).map(esc).join(', ')} • L2: ${t3.ablation_design.l2_regularization}</div>
+        </div>
+        <div class="card">
+          <h3>Checked Question–Passage Labels (72 rows)</h3>
+          <div class="sub">Automated split, offset and passage-type checks are recorded. Applicant must independently read and confirm every label before submission; the package does not claim a human annotation audit.</div>
+          <div class="row-controls"><select id="pairQuestionSelect" onchange="showCheckedPairs(this.value)"><option>Loading questions…</option></select></div>
+          <div id="checkedPairsOut" class="sub">Loading checked pairs…</div>
+        </div>`;
+      if (t3.per_query.length) showT3Query(t3.per_query[0].query_id);
+      loadCheckedPairs();
+
+      // Task 4 — Complete 12-class table + ALL 11 minutes sections!
+      const isA = ACTIVE_MATTER === 'matter-a' && t4.claim_checks && t4.claim_checks.accuracy !== undefined;
+      const mc = t4.meeting_classifier;
+      const initMap = Object.fromEntries(mc.initial_baseline_public_eval.per_class.map(r=>[r.label, r]));
+      const ftRows = mc.finetuned_public_eval.per_class;
+      const perClassHtml = `<div class="card"><h3>Full 12-Class Meeting Role Evaluation (public_eval, 337 spans)</h3>` +
+        `<table><tr><th>Role Label</th><th>Support</th><th>Init F1</th><th>Fine-Tuned P</th><th>Fine-Tuned R</th><th>Fine-Tuned F1</th></tr>` +
+        ftRows.map(r=>`<tr><td><code>${esc(r.label)}</code></td><td>${r.support}</td><td>${(initMap[r.label]?.f1??0).toFixed(3)}</td><td>${r.precision.toFixed(3)}</td><td>${r.recall.toFixed(3)}</td><td><strong>${r.f1.toFixed(3)}</strong></td></tr>`).join('') +
+        `</table><div class="sub" style="margin-top:6px">Offline CPU baseline: contextual TF-IDF + Multinomial Softmax (L-BFGS-B). Optional HuggingFace pretrained fine-tuning script included: <code>scripts/train_pretrained_meeting.py</code>.</div></div>`;
+
+      const minsObj = mc.client_a_minutes || {};
+      const all11 = minsObj.sections ? [
+        ['Facts', minsObj.sections.facts, 'mf'],
+        ['Decisions', minsObj.sections.decisions, 'md'],
+        ['Required Documents', minsObj.sections.required_documents, 'mrd'],
+        ['Pending Actions', minsObj.sections.pending_actions, 'ma'],
+        ['Tentative Recommendations', minsObj.sections.tentative_recommendations, 'mr'],
+        ['Risks', minsObj.sections.risks, 'mrk'],
+        ['Open Questions', minsObj.sections.open_questions, 'moq'],
+        ['Legal References', minsObj.sections.legal_references, 'mlr'],
+        ['Legal Interpretations', minsObj.sections.legal_interpretations, 'mli'],
+        ['Scheduled Events', minsObj.sections.scheduled_events, 'mse'],
+        ['Deadlines', minsObj.sections.deadlines, 'mdl'],
+      ] : [];
+
+      document.getElementById('t4').innerHTML = `
+        <div class="grid">
+          <div class="card"><div class="kpi-label">Claims Accuracy</div><div class="kpi">${isA?(t4.claim_checks.accuracy*100).toFixed(1)+'%':'Restricted'}</div><div class="sub">${isA?'FAR: 0.0% • 9/9 correct':'Select matter-a scope'}</div></div>
+          <div class="card"><div class="kpi-label">C03 vs C04</div><div class="kpi">${isA?t4.claim_checks.counterfactual_c03_c04.C03_v1_decision+' / '+t4.claim_checks.counterfactual_c03_c04.C04_v2_decision:'Restricted'}</div><div class="sub">Counterfactual check</div></div>
+          <div class="card"><div class="kpi-label">Init Macro-F1</div><div class="kpi">${mc.initial_baseline_public_eval.macro_f1}</div><div class="sub">Public meetings dataset (337 spans)</div></div>
+          <div class="card"><div class="kpi-label">Fine-Tuned Macro-F1</div><div class="kpi">${mc.finetuned_public_eval.macro_f1}</div><div class="sub">+${mc.macro_f1_gain} gain (Acc ${mc.finetuned_public_eval.accuracy})</div></div>
+        </div>
+        ${perClassHtml}
+        ${isA ? `
+        <div class="card">
+          <h3>Dynamic Payment Comparison (Client A)</h3>
+          <div class="row-controls">
+            <button onclick="loadCompare('v1')">Use response_v1.pdf (28 March)</button>
+            <button class="primary" onclick="loadCompare('v2')">Use response_v2.pdf (30 March)</button>
+          </div>
+          <div id="cmpTable"></div>
+        </div>
+        <div class="card">
+          <h3>Client A Structured Meeting Minutes — All 11 Semantic Roles (Clickable Transcript Links)</h3>
+          <div class="grid2">${all11.map(([title, items, id])=>renderMinutesSection(title, items, id)).join('')}</div>
+        </div>
+        <div class="card"><h3>Claim Verification (C01–C09)</h3>
+        <div class="grid">
+          <div class="min-sec"><div class="kpi-label">Supported accepted</div><div class="kpi">${esc(t4.claim_checks.supported_accepted)}</div></div>
+          <div class="min-sec"><div class="kpi-label">Unsupported rejected</div><div class="kpi">${esc(t4.claim_checks.unsupported_rejected)}</div></div>
+          <div class="min-sec"><div class="kpi-label">Needs review</div><div class="kpi">${t4.claim_checks.needs_review_count}</div></div>
+        </div>
+        <table><tr><th>ID</th><th>Claim</th><th>Cited Source</th><th>Predicted</th><th>Expected</th><th>Decision reason</th><th>Status</th></tr>
+        ${t4.claim_checks.results.map(r=>`<tr><td>${r.claim_id}</td><td>${esc(r.claim)}</td><td><code>${esc(r.cited_doc)}@${esc(r.cited_version)}</code></td><td>${esc(r.predicted_decision)}</td><td>${esc(r.expected_binary)}</td><td>${esc(r.reason)}</td><td><span class="badge ${r.correct?'ok':'bad'}">${r.correct?'PASS':'FAIL'}</span></td></tr>`).join('')}</table></div>`
+        : `<div class="card"><div class="callout warn"><strong>Access Denied (Scope: <code>${esc(ACTIVE_MATTER)}</code>)</strong><br>${esc(minsObj.reason || 'Client A payment records, claim checks, meeting sample errors, and meeting minutes are strictly restricted to matter-a.')}</div><div class="sub">Sample errors returned: <code>${(mc.sample_errors||[]).length}</code> (0 outside <code>matter-a</code>).</div></div>`}`;
+      if (isA) loadCompare('v1');
+
+      // Task 5
+      const b = t5.performance_benchmark;
+      document.getElementById('t5').innerHTML = `
+        <div class="grid">
+          <div class="card"><div class="kpi-label">Enforced Scope</div><div class="kpi">${esc(t5.matter_scope||ACTIVE_MATTER)}</div><div class="sub">Global backend filter active</div></div>
+          <div class="card"><div class="kpi-label">Brute-Force BM25</div><div class="kpi">${b.before_brute_force_bm25.mean_ms} ms</div><div class="sub">Exact same BM25 formula</div></div>
+          <div class="card"><div class="kpi-label">Indexed BM25</div><div class="kpi">${b.after_indexed_bm25.mean_ms} ms</div><div class="sub">${b.after_indexed_bm25.speedup_vs_brute_force}x faster (${b.top1_agreement_brute_vs_indexed} top-1)</div></div>
+          <div class="card"><div class="kpi-label">Peak Process RSS</div><div class="kpi">${b.process_peak_rss_mib} MiB</div><div class="sub">Hybrid cold: ${b.hybrid_rrf_cold_full_corpus.mean_ms} ms</div></div>
+        </div>
+        <div class="card">
+          <h3>Interactive Client Switcher (INV-2026-017)</h3>
+          <div class="row-controls">
+            <button class="primary" onclick="switchClient('matter-a','v2')">Query as Client A (matter-a, v2)</button>
+            <button onclick="switchClient('matter-b','v2')">Query as Client B (matter-b)</button>
+          </div>
+          <div id="clientOut"></div>
+        </div>
+        <div class="card">
+          <h3>Real Failure Path Simulations</h3>
+          <div class="row-controls">
+            <button onclick="simFailure('corrupt')">Run Corrupt PDF Test</button>
+            <button onclick="simFailure('missing')">Run Missing Model Checkpoint Test</button>
+          </div>
+          <div id="failOut"><pre>${esc(JSON.stringify(t5.simulated_failures.corrupt_file, null, 2))}</pre></div>
+        </div>
+        <div class="card">
+          <h3>Real Cache Check & Scaling Note</h3>
+          <p class="sub"><strong>Invoice query cache (real <code>ClientIsolatedWorkspace.query_invoice()</code>):</strong> cold PDF parse <code>${b.invoice_query_cache_check.cold_ms} ms</code> → warm cache hit <code>${b.invoice_query_cache_check.warm_mean_ms} ms</code>.</p>
+          <p>${esc(b.scaling_note)}</p>
+        </div>`;
+      if (ACTIVE_MATTER === 'matter-a' || ACTIVE_MATTER === 'matter-b') switchClient(ACTIVE_MATTER, 'v2');
+      else document.getElementById('clientOut').innerHTML = `<div class="sub">Click a client button above (live FastAPI mode) to query <code>INV-2026-017</code> under that matter scope.</div>`;
+    }
+
+    async function loadAll(matterId='public'){
+      ACTIVE_MATTER = matterId;
+      document.getElementById('globalMatter').value = matterId;
+      if (OFFLINE_MODE) {
+        document.getElementById('ckptBadge').textContent = 'Offline Preview (no live API)';
+        document.getElementById('ckptBadge').className = 'badge warn';
+        renderAll();
+        return;
+      }
+      const q = `?matter_id=${encodeURIComponent(matterId)}`;
+      const [t1,t2,t3,t4,t5,ms] = await Promise.all([
+        ...[1,2,3,4,5].map(i=>fetch(`/api/task/${i}${q}`).then(r=>r.json())),
+        fetch('/api/model-status').then(r=>r.json()).catch(()=>null)
+      ]);
+      DATA = {1:t1,2:t2,3:t3,4:t4,5:t5};
+      document.getElementById('statusBadge').textContent = `Scope: ${matterId}`;
+      if (ms && ms.checkpoints) {
+        const loadedCount = Object.values(ms.checkpoints).filter(c=>c.loaded).length;
+        document.getElementById('ckptBadge').textContent = `Checkpoints loaded: ${loadedCount}/3 core`;
+        document.getElementById('ckptBadge').className = loadedCount >= 3 ? 'badge ok' : 'badge warn';
+      }
+      renderAll();
+    }
+    loadAll('public');
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "runtime_seconds": 31.66,
+  "task1_dup_identical": true,
+  "task1_ocr_en_cer_nfkc": 0.0,
+  "task1_ner_petition_f1": 1.0,
+  "task1_ner_response_f1": 1.0,
+  "task2_index": {
+    "documents_indexed": 244,
+    "words_indexed": 1000000,
+    "passages_indexed": 6960,
+    "dense_embedding_dim": 128,
+    "dense_method": "TF-IDF + TruncatedSVD (LSA) L2-normalized dense vectors",
+    "sparse_method": "BM25Okapi inverted index (k1=1.5, b=0.75)",
+    "hybrid_method": "Reciprocal Rank Fusion (RRF, k=60, sparse_weight=0.58, dense_weight=0.42)"
+  },
+  "task2_metrics": {
+    "sparse": {
+      "doc_recall_at_5": 0.9,
+      "doc_mrr_at_5": 0.9,
+      "passage_recall_at_5": 0.7,
+      "passage_mrr_at_5": 0.625
+    },
+    "dense": {
+      "doc_recall_at_5": 0.95,
+      "doc_mrr_at_5": 0.775,
+      "passage_recall_at_5": 0.6,
+      "passage_mrr_at_5": 0.3667
+    },
+    "hybrid": {
+      "doc_recall_at_5": 1.0,
+      "doc_mrr_at_5": 0.925,
+      "passage_recall_at_5": 0.6,
+      "passage_mrr_at_5": 0.6
+    }
+  },
+  "task2_graph_avg_off": {
+    "doc_recall_at_5": 1.0,
+    "doc_mrr_at_5": 1.0,
+    "passage_recall_at_5": 1.0,
+    "passage_mrr_at_5": 1.0
+  },
+  "task2_graph_avg_on": {
+    "doc_recall_at_5": 1.0,
+    "doc_mrr_at_5": 1.0,
+    "passage_recall_at_5": 1.0,
+    "passage_mrr_at_5": 1.0
+  },
+  "task3_audit": {
+    "total_pairs": 72,
+    "train_pairs_used_for_fit": 56,
+    "val_pairs_held_out": 16,
+    "positive_pairs": 18,
+    "body_positive_pairs": 18,
+    "caption_fallback_positives": 0,
+    "negative_pairs": 54,
+    "distinct_questions": 18,
+    "train_questions": 14,
+    "val_questions": 4,
+    "train_case_families": [
+      "family-4f8ab34353377c78",
+      "family-5051b78ed81fd246",
+      "family-7924c3e82fdc2b42",
+      "family-8d7e404719b57e7b",
+      "family-a330c08ff684ecce",
+      "family-cbd21ae74d7a7188"
+    ],
+    "val_case_families": [
+      "family-8222d07868ebbbaa",
+      "family-e7d1d0aa129a7da1"
+    ],
+    "family_overlap_count": 0,
+    "leaked_doc_count": 0,
+    "leaked_ref_substring_count": 0,
+    "leakage_check_passed": true,
+    "verification_note": "Automated source-offset, split-leakage, and passage-type checks complete (18/18 positives are body passages; 0 caption/headnote fallbacks). The applicant must still complete and document a human read-through of all question-passage labels before submission; automated checks are not represented as human verification."
+  },
+  "task3_val_mrr5": {
+    "pointwise_bce": 1.0,
+    "pairwise_ranknet": 1.0
+  },
+  "task3_selected": "pairwise_ranknet",
+  "task3_public_eval": {
+    "hybrid": {
+      "doc_recall_at_5": 1.0,
+      "doc_mrr_at_5": 0.925,
+      "passage_recall_at_5": 0.6,
+      "passage_mrr_at_5": 0.6
+    },
+    "pointwise_bce": {
+      "doc_recall_at_5": 1.0,
+      "doc_mrr_at_5": 0.85,
+      "passage_recall_at_5": 0.5,
+      "passage_mrr_at_5": 0.5
+    },
+    "pairwise_ranknet": {
+      "doc_recall_at_5": 1.0,
+      "doc_mrr_at_5": 0.85,
+      "passage_recall_at_5": 0.5,
+      "passage_mrr_at_5": 0.5
+    }
+  },
+  "task4_claims_accuracy": 1.0,
+  "task4_claims_far": 0.0,
+  "task4_claims_c03_c04": {
+    "C03_v1_decision": "supported",
+    "C04_v2_decision": "unsupported"
+  },
+  "task4_meeting_init_macro_f1": 0.0828,
+  "task4_meeting_ft_macro_f1": 0.7303,
+  "task4_meeting_ft_acc": 0.6944,
+  "task5_scope_b_excludes_a_cedar": true,
+  "task5_bench": {
+    "corpus_coverage": "244 records / 1,000,000 words / 6,960 passages",
+    "runs_per_config": 10,
+    "comparison_method": "Exact same BM25Okapi formula & filters: Brute-force scan vs Inverted Index (apples-to-apples).",
+    "top1_agreement_brute_vs_indexed": "10/10",
+    "before_brute_force_bm25": {
+      "mean_ms": 632.1,
+      "median_ms": 546.93,
+      "peak_traced_mib": 0.09
+    },
+    "after_indexed_bm25": {
+      "mean_ms": 35.33,
+      "median_ms": 33.51,
+      "peak_traced_mib": 0.2,
+      "speedup_vs_brute_force": 17.89,
+      "latency_reduction_pct": 94.4
+    },
+    "hybrid_rrf_cold_full_corpus": {
+      "mean_ms": 9.22,
+      "median_ms": 5.94
+    },
+    "invoice_query_cache_check": {
+      "cold_ms": 69.08,
+      "warm_mean_ms": 0.0008,
+      "note": "Real ClientIsolatedWorkspace.query_invoice() call (PDF parse on cold miss vs matter-keyed cache hit)."
+    },
+    "process_peak_rss_mib": 306.12,
+    "scaling_note": "If the corpus grew 10x (10M words / ~70k passages), the dense matrix-vector product (passage_embeddings @ q_emb) and SVD index build would become the bottleneck first. An ANN index (FAISS/HNSW) or GPU matrix ops would help dense search."
+  }
+}
